@@ -87,5 +87,77 @@
         "description": "[List your tools: Adobe Creative Suite, Figma, Canva, social media platforms, analytics tools…]"
       }
     }
+  },
+  "projects": {
+    "eyebrow": "Selected Work",
+    "headingLead": "Projects and",
+    "headingHighlight": "Selected Work",
+    "intro": "This gallery contains clearly labelled sample projects. Replace them with your own work in the dedicated data file.",
+    "filterLabel": "Filter projects by category",
+    "emptyFilter": "There are no projects in this category yet.",
+    "openProject": "Open project {title}",
+    "dialogDescription": "Details for the project {title}",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {number}",
+    "enlargeImage": "Enlarge image",
+    "viewImage": "View image {number}",
+    "roleLabel": "Role",
+    "toolsLabel": "Tools and technologies",
+    "viewProject": "View project",
+    "viewCode": "View code",
+    "lightboxLabel": "Enlarged image view",
+    "closeLightbox": "Close enlarged view",
+    "categories": {
+      "all": "All",
+      "visualIdentity": "Visual Identity",
+      "graphicDesign": "Graphic Design",
+      "digitalCommunication": "Digital Communications",
+      "socialMedia": "Social Media",
+      "branding": "Branding",
+      "uxUiDesign": "UX/UI Design",
+      "webDesign": "Web Design",
+      "personalProjects": "Personal Projects"
+    },
+    "items": {
+      "digitalCommunicationExample": {
+        "title": "[SAMPLE] Digital communications project",
+        "shortDescription": "[SAMPLE — Replace with an actual project] Brief description of the project and its goal.",
+        "period": "[Year]",
+        "description": "[SAMPLE] Detailed description: context, objectives, your contribution, and results if measurable. Remove this sample project and add your actual work here.",
+        "coverAlt": "Placeholder visual for project 1",
+        "role": "[Your role in this project]",
+        "tool1": "[Tool 1]",
+        "tool2": "[Tool 2]"
+      },
+      "inaProjectExample": {
+        "title": "[SAMPLE] INA project",
+        "shortDescription": "[SAMPLE — Replace with an actual project] Brief description of the project and its goal.",
+        "period": "[Year]",
+        "description": "[SAMPLE] Detailed description: context, objectives, your contribution, and results if measurable. Remove this sample project and add your actual work here.",
+        "coverAlt": "Placeholder visual for project 1",
+        "role": "[Your role in this project]",
+        "tool1": "[Tool 1]",
+        "tool2": "[Tool 2]"
+      },
+      "graphicIdentityExample": {
+        "title": "[SAMPLE] Graphic design guidelines",
+        "shortDescription": "[SAMPLE — Replace this] Brief description of the visual identity project.",
+        "period": "[Year]",
+        "description": "[SAMPLE] Detailed project description.",
+        "coverAlt": "Placeholder visual for project 2",
+        "role": "[Your role]",
+        "tool1": "[Tool 1]"
+      },
+      "socialMediaCampaignExample": {
+        "title": "[SAMPLE] Social media campaign",
+        "shortDescription": "[SAMPLE — Replace this] Brief campaign description.",
+        "period": "[Year]",
+        "description": "[SAMPLE] Detailed project description.",
+        "coverAlt": "Placeholder visual for project 3",
+        "role": "[Your role]",
+        "tool1": "[Tool 1]"
+      }
+    }
   }
 }

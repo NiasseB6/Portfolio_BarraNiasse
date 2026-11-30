@@ -11,17 +11,23 @@ import {
 } from '@/components/ui/dialog';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import type { Project } from '@/types/content';
 
 export default function ProjectModal({
   project,
+  translationKey,
+  categoryLabel,
   onClose,
   onNavigate,
 }: {
   project: Project | null;
+  translationKey: string | null;
+  categoryLabel: string | null;
   onClose: () => void;
   onNavigate: (direction: 1 | -1) => void;
 }) {
+  const t = useTranslations('projects');
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [index, setIndex] = useState(0);
 
@@ -32,6 +38,13 @@ export default function ProjectModal({
 
   const gallery = project?.gallery ?? [];
   const count = gallery.length;
+  const tItem = (key: string) => {
+    if (!translationKey) {
+      throw new Error('Project translation key is missing.');
+    }
+    return t(`items.${translationKey}.${key}`);
+  };
+  const title = translationKey ? tItem('title') : '';
 
   const step = useCallback(
     (dir: 1 | -1) => {
@@ -45,7 +58,7 @@ export default function ProjectModal({
     <>
       <Dialog open={Boolean(project)} onOpenChange={(open) => !open && onClose()}>
         <DialogContent className="max-h-[90vh] overflow-y-auto border-edge bg-night p-0 sm:max-w-3xl sm:rounded-2xl">
-          {project && (
+          {project && translationKey && categoryLabel && (
             <div>
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-2xl">
                 <AnimatePresence mode="wait">
@@ -59,7 +72,7 @@ export default function ProjectModal({
                   >
                     <Image
                       src={gallery[index]?.src ?? ''}
-                      alt={gallery[index]?.alt ?? project.title}
+                      alt={tItem('coverAlt')}
                       fill
                       unoptimized
                       className="object-cover"
@@ -73,7 +86,7 @@ export default function ProjectModal({
                     <button
                       type="button"
                       onClick={() => step(-1)}
-                      aria-label="Image précédente"
+                      aria-label={t('previousImage')}
                       className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-edge bg-night/80 p-2 text-foreground backdrop-blur transition hover:bg-surface"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -81,7 +94,7 @@ export default function ProjectModal({
                     <button
                       type="button"
                       onClick={() => step(1)}
-                      aria-label="Image suivante"
+                      aria-label={t('nextImage')}
                       className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-edge bg-night/80 p-2 text-foreground backdrop-blur transition hover:bg-surface"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden />
@@ -91,7 +104,7 @@ export default function ProjectModal({
                         <button
                           key={i}
                           type="button"
-                          aria-label={`Aller à l'image ${i + 1}`}
+                          aria-label={t('goToImage', { number: i + 1 })}
                           onClick={() => setIndex(i)}
                           className={`h-1.5 rounded-full transition-all ${
                             i === index ? 'w-5 bg-ember-500' : 'w-1.5 bg-white/40'
@@ -105,7 +118,7 @@ export default function ProjectModal({
                 <button
                   type="button"
                   onClick={() => setLightbox(index)}
-                  aria-label="Agrandir l'image"
+                  aria-label={t('enlargeImage')}
                   className="absolute right-3 top-3 rounded-full border border-edge bg-night/80 p-2 text-foreground backdrop-blur transition hover:bg-surface"
                 >
                   <Maximize2 className="h-4 w-4" aria-hidden />
@@ -116,20 +129,20 @@ export default function ProjectModal({
                 <DialogHeader className="text-left">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <span className="rounded-full border border-edge px-3 py-1 uppercase tracking-wider">
-                      {project.category}
+                      {categoryLabel}
                     </span>
-                    {project.period && <span>{project.period}</span>}
+                    {project.period && <span>{tItem('period')}</span>}
                   </div>
                   <DialogTitle className="mt-3 font-heading text-2xl font-semibold">
-                    {project.title}
+                    {title}
                   </DialogTitle>
                   <DialogDescription className="sr-only">
-                    Détails du projet {project.title}
+                    {t('dialogDescription', { title })}
                   </DialogDescription>
                 </DialogHeader>
 
                 <p className="mt-4 leading-relaxed text-muted-foreground">
-                  {project.description}
+                  {tItem('description')}
                 </p>
 
                 {(project.role || (project.tools && project.tools.length > 0)) && (
@@ -137,23 +150,25 @@ export default function ProjectModal({
                     {project.role && (
                       <div className="card-surface p-4">
                         <dt className="text-xs uppercase tracking-wider text-muted-foreground">
-                          Rôle joué
+                          {t('roleLabel')}
                         </dt>
-                        <dd className="mt-1.5 text-sm text-foreground">{project.role}</dd>
+                        <dd className="mt-1.5 text-sm text-foreground">
+                          {tItem('role')}
+                        </dd>
                       </div>
                     )}
                     {project.tools && project.tools.length > 0 && (
                       <div className="card-surface p-4">
                         <dt className="text-xs uppercase tracking-wider text-muted-foreground">
-                          Outils et technologies
+                          {t('toolsLabel')}
                         </dt>
                         <dd className="mt-2 flex flex-wrap gap-1.5">
-                          {project.tools.map((tool) => (
+                          {project.tools.map((_, toolIndex) => (
                             <span
-                              key={tool}
+                              key={toolIndex}
                               className="rounded-full border border-edge bg-surface px-2.5 py-1 text-xs text-muted-foreground"
                             >
-                              {tool}
+                              {tItem(`tool${toolIndex + 1}`)}
                             </span>
                           ))}
                         </dd>
@@ -169,7 +184,7 @@ export default function ProjectModal({
                         key={i}
                         type="button"
                         onClick={() => setIndex(i)}
-                        aria-label={`Voir l'image ${i + 1}`}
+                        aria-label={t('viewImage', { number: i + 1 })}
                         className={`relative aspect-square overflow-hidden rounded-lg border transition ${
                           i === index
                             ? 'border-ember-500'
@@ -179,7 +194,7 @@ export default function ProjectModal({
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={image.src}
-                          alt={image.alt}
+                          alt={tItem('coverAlt')}
                           loading="lazy"
                           className="h-full w-full object-cover"
                         />
@@ -196,7 +211,7 @@ export default function ProjectModal({
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-400 transition hover:text-ember-300"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden />
-                    Voir le projet
+                    {t('viewProject')}
                   </a>
                 )}
                 {project.codeUrl && (
@@ -207,7 +222,7 @@ export default function ProjectModal({
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-400 transition hover:text-ember-300"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden />
-                    Voir le code
+                    {t('viewCode')}
                   </a>
                 )}
               </div>
@@ -217,7 +232,7 @@ export default function ProjectModal({
       </Dialog>
 
       <AnimatePresence>
-        {lightbox !== null && project && (
+        {lightbox !== null && project && translationKey && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -225,12 +240,12 @@ export default function ProjectModal({
             className="fixed inset-0 z-[80] flex items-center justify-center bg-night/95 p-4 backdrop-blur"
             role="dialog"
             aria-modal="true"
-            aria-label="Vue agrandie de l'image"
+            aria-label={t('lightboxLabel')}
             onClick={() => setLightbox(null)}
           >
             <button
               type="button"
-              aria-label="Fermer la vue agrandie"
+              aria-label={t('closeLightbox')}
               onClick={() => setLightbox(null)}
               className="absolute right-5 top-5 rounded-full border border-edge bg-surface p-2.5 text-foreground"
             >
@@ -241,7 +256,7 @@ export default function ProjectModal({
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               src={gallery[lightbox]?.src}
-              alt={gallery[lightbox]?.alt ?? project.title}
+              alt={tItem('coverAlt')}
               className="max-h-[85vh] max-w-full rounded-xl object-contain"
               onClick={(e) => e.stopPropagation()}
             />
@@ -249,7 +264,7 @@ export default function ProjectModal({
               <>
                 <button
                   type="button"
-                  aria-label="Image précédente"
+                  aria-label={t('previousImage')}
                   onClick={(e) => {
                     e.stopPropagation();
                     setLightbox((i) => ((i ?? 0) - 1 + count) % count);
@@ -260,7 +275,7 @@ export default function ProjectModal({
                 </button>
                 <button
                   type="button"
-                  aria-label="Image suivante"
+                  aria-label={t('nextImage')}
                   onClick={(e) => {
                     e.stopPropagation();
                     setLightbox((i) => ((i ?? 0) + 1) % count);

@@ -2,15 +2,23 @@
 
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import type { Project } from '@/types/content';
 
 export default function ProjectCard({
   project,
+  translationKey,
+  categoryLabel,
   onOpen,
 }: {
   project: Project;
+  translationKey: string;
+  categoryLabel: string;
   onOpen: (project: Project) => void;
 }) {
+  const t = useTranslations('projects');
+  const title = t(`items.${translationKey}.title`);
+
   return (
     <motion.button
       type="button"
@@ -21,19 +29,19 @@ export default function ProjectCard({
       transition={{ duration: 0.3, ease: 'easeOut' }}
       onClick={() => onOpen(project)}
       className="card-surface card-hover group overflow-hidden text-left"
-      aria-label={`Ouvrir le projet ${project.title}`}
+      aria-label={t('openProject', { title })}
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.gallery[0]?.src}
-          alt={project.gallery[0]?.alt ?? project.title}
+          alt={t(`items.${translationKey}.coverAlt`)}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
         <span className="absolute left-4 top-4 rounded-full border border-edge bg-night/80 px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground backdrop-blur">
-          {project.category}
+          {categoryLabel}
         </span>
         <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-ember-500 text-[#0B0D12] opacity-0 transition-all duration-300 group-hover:opacity-100">
           <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -43,14 +51,16 @@ export default function ProjectCard({
       <div className="p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-heading text-lg font-semibold leading-snug">
-            {project.title}
+            {title}
           </h3>
           {project.period && (
-            <span className="shrink-0 text-xs text-muted-foreground">{project.period}</span>
+            <span className="shrink-0 text-xs text-muted-foreground">
+              {t(`items.${translationKey}.period`)}
+            </span>
           )}
         </div>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-          {project.shortDescription}
+          {t(`items.${translationKey}.shortDescription`)}
         </p>
       </div>
     </motion.button>

@@ -2,15 +2,43 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { projects, projectCategories } from '@/data/projects';
-import type { Project } from '@/types/content';
+import type { Project, ProjectCategory } from '@/types/content';
 import ProjectCard from '@/components/public/project-card';
 import ProjectModal from '@/components/public/project-modal';
 import { Reveal } from '@/components/public/motion';
 
-type Filter = 'Tous' | (typeof projectCategories)[number];
+type Filter = 'Tous' | ProjectCategory;
+
+const categoryTranslationKeys: Record<ProjectCategory, string> = {
+  'Identité visuelle': 'visualIdentity',
+  'Design graphique': 'graphicDesign',
+  'Communication digitale': 'digitalCommunication',
+  'Social Media': 'socialMedia',
+  Branding: 'branding',
+  'UX/UI Design': 'uxUiDesign',
+  'Web Design': 'webDesign',
+  'Projets personnels': 'personalProjects',
+};
+
+const projectTranslationKeys: Record<string, string> = {
+  'exemple-un': 'digitalCommunicationExample',
+  'exemple-ina': 'inaProjectExample',
+  'exemple-deux': 'graphicIdentityExample',
+  'exemple-trois': 'socialMediaCampaignExample',
+};
+
+function getProjectTranslationKey(project: Project) {
+  const translationKey = projectTranslationKeys[project.slug];
+  if (!translationKey) {
+    throw new Error(`Missing translation for project "${project.slug}".`);
+  }
+  return translationKey;
+}
 
 export default function Projects() {
+  const t = useTranslations('projects');
   const [filter, setFilter] = useState<Filter>('Tous');
   const [selected, setSelected] = useState<Project | null>(null);
 
@@ -38,14 +66,12 @@ export default function Projects() {
     <section id="realisations" className="section-pad relative">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Réalisations</p>
+          <p className="eyebrow">{t('eyebrow')}</p>
           <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Projets et <span className="text-ember-500">réalisations</span>
+            {t('headingLead')} <span className="text-ember-500">{t('headingHighlight')}</span>
           </h2>
           <p className="mt-4 max-w-xl text-muted-foreground">
-            La galerie ci-dessous contient des projets d’exemple clairement
-            identifiés : remplacez-les par vos vraies réalisations dans le
-            fichier de données dédié.
+            {t('intro')}
           </p>
         </Reveal>
 
@@ -53,10 +79,12 @@ export default function Projects() {
           <div
             className="mt-10 flex flex-wrap gap-2"
             role="group"
-            aria-label="Filtrer les projets par catégorie"
+            aria-label={t('filterLabel')}
           >
             {(['Tous', ...projectCategories] as Filter[]).map((category) => {
               const isActive = filter === category;
+              const categoryKey =
+                category === 'Tous' ? 'all' : categoryTranslationKeys[category];
               return (
                 <button
                   key={category}
@@ -76,7 +104,7 @@ export default function Projects() {
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
-                  <span className="relative">{category}</span>
+                  <span className="relative">{t(`categories.${categoryKey}`)}</span>
                 </button>
               );
             })}
@@ -89,6 +117,8 @@ export default function Projects() {
               <ProjectCard
                 key={project.slug}
                 project={project}
+                translationKey={getProjectTranslationKey(project)}
+                categoryLabel={t(`categories.${categoryTranslationKeys[project.category]}`)}
                 onOpen={setSelected}
               />
             ))}
@@ -97,13 +127,19 @@ export default function Projects() {
 
         {filtered.length === 0 && (
           <p className="mt-12 text-center text-muted-foreground">
-            Aucun projet dans cette catégorie pour le moment.
+            {t('emptyFilter')}
           </p>
         )}
       </div>
 
       <ProjectModal
         project={selected}
+        translationKey={selected ? getProjectTranslationKey(selected) : null}
+        categoryLabel={
+          selected
+            ? t(`categories.${categoryTranslationKeys[selected.category]}`)
+            : null
+        }
         onClose={() => setSelected(null)}
         onNavigate={navigate}
       />

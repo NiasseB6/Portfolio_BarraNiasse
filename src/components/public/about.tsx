@@ -1,16 +1,19 @@
 import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import { profile } from '@/data/profile';
 import { Reveal } from '@/components/public/motion';
 
-export default function About() {
+export default async function About() {
+  const t = await getTranslations('about');
+
   return (
     <section id="apropos" className="section-pad relative">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">À propos</p>
+          <p className="eyebrow">{t('eyebrow')}</p>
           <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Présentation <span className="text-ember-500">professionnelle</span>
+            {t('headingLead')} <span className="text-ember-500">{t('headingHighlight')}</span>
           </h2>
         </Reveal>
 
@@ -28,7 +31,7 @@ export default function About() {
                 />
                 <Image
                   src="/profile.png"
-                  alt="Photo de profil"
+                  alt={t('profilePhotoAlt')}
                   fill
                   unoptimized
                   sizes="(max-width: 1024px) 100vw, 480px"
@@ -44,16 +47,17 @@ export default function About() {
           </Reveal>
 
           <Reveal className="space-y-6">
-            {profile.about.intro.map((paragraph, index) => (
-              <p key={index} className="leading-relaxed text-muted-foreground">
-                {paragraph}
-              </p>
-            ))}
+            <p className="leading-relaxed text-muted-foreground">
+              {t('introFirst')}
+            </p>
+            <p className="leading-relaxed text-muted-foreground">
+              {t('introSecond')}
+            </p>
 
             {profile.about.interests && profile.about.interests.length > 0 && (
               <div>
                 <h3 className="font-heading text-lg font-semibold">
-                  Centres d&apos;intérêt
+                  {t('interestsTitle')}
                 </h3>
                 <ul className="mt-3 space-y-2.5">
                   {profile.about.interests.map((interest, index) => (

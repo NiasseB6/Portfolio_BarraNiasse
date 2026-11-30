@@ -35,5 +35,14 @@
   "theme": {
     "enableLightMode": "Enable light mode",
     "enableDarkMode": "Enable dark mode"
+  },
+  "about": {
+    "eyebrow": "About",
+    "headingLead": "Professional",
+    "headingHighlight": "Profile",
+    "profilePhotoAlt": "Profile photo",
+    "introFirst": "I create digital communication strategies and creative content to help businesses strengthen their visibility, grow their online presence, and enhance their brand image.",
+    "introSecond": "I approach digital work with creativity, curiosity, and a solution-oriented mindset. My versatility, adaptability, and willingness to learn allow me to take on every project with commitment and professionalism. Today, I want to put my skills to work for ambitious businesses, contribute to their digital projects, and continue developing my expertise.",
+    "interestsTitle": "Areas of interest"
   }
 }

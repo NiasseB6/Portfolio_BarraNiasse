@@ -35,5 +35,14 @@
   "theme": {
     "enableLightMode": "Activer le mode clair",
     "enableDarkMode": "Activer le mode sombre"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "headingLead": "Présentation",
+    "headingHighlight": "professionnelle",
+    "profilePhotoAlt": "Photo de profil",
+    "introFirst": "Je conçois des stratégies de communication digitale et des contenus créatifs pour aider les entreprises à renforcer leur visibilité, développer leur présence en ligne et valoriser leur image de marque",
+    "introSecond": "J’aborde le digital avec créativité, curiosité et un esprit orienté solutions. Ma polyvalence, ma capacité d’adaptation et mon envie d’apprendre me permettent d’aborder chaque projet avec engagement et professionnalisme. Aujourd’hui, je souhaite mettre mes compétences au service d’entreprises ambitieuses, contribuer à leurs projets digitaux et continuer à développer mon expertise.",
+    "interestsTitle": "Centres d'intérêt"
   }
 }

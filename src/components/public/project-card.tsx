@@ -1,37 +1,44 @@
 'use client';
 
+import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { Project } from '@/types/content';
 
-export default function ProjectCard({
-  project,
-  translationKey,
-  categoryLabel,
-  onOpen,
-}: {
-  project: Project;
-  translationKey: string;
-  categoryLabel: string;
-  onOpen: (project: Project) => void;
-}) {
+const ProjectCard = forwardRef<
+  HTMLButtonElement,
+  {
+    project: Project;
+    translationKey: string;
+    categoryLabel: string;
+    onOpen: (project: Project) => void;
+  }
+>(function ProjectCard({ project, translationKey, categoryLabel, onOpen }, ref) {
   const t = useTranslations('projects');
   const title = t(`items.${translationKey}.title`);
 
   return (
     <motion.button
+      ref={ref}
       type="button"
-      layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
+      layout="position"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      whileHover={{ y: -4, scale: 1.015 }}
+      whileFocus={{ y: -4, scale: 1.01 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{
+        layout: { type: 'spring', stiffness: 320, damping: 30 },
+        opacity: { duration: 0.18 },
+        default: { type: 'spring', stiffness: 340, damping: 26 },
+      }}
       onClick={() => onOpen(project)}
-      className="card-surface card-hover group overflow-hidden text-left"
+      className="card-surface card-hover group flex h-full flex-col overflow-hidden text-left transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-night"
       aria-label={t('openProject', { title })}
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.gallery[0]?.src}
@@ -48,8 +55,8 @@ export default function ProjectCard({
         </span>
       </div>
 
-      <div className="p-5">
-        <div className="flex items-baseline justify-between gap-3">
+      <div className="flex w-full flex-1 flex-col p-5">
+        <div className="flex min-h-[3.125rem] items-baseline justify-between gap-3">
           <h3 className="font-heading text-lg font-semibold leading-snug">
             {title}
           </h3>
@@ -59,10 +66,12 @@ export default function ProjectCard({
             </span>
           )}
         </div>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 min-h-[2.875rem] line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {t(`items.${translationKey}.shortDescription`)}
         </p>
       </div>
     </motion.button>
   );
-}
+});
+
+export default ProjectCard;

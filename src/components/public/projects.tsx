@@ -111,8 +111,12 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <motion.div layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
+        <motion.div
+          layout
+          transition={{ layout: { type: 'spring', stiffness: 320, damping: 32 } }}
+          className="relative mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence initial={false} mode="popLayout">
             {filtered.map((project) => (
               <ProjectCard
                 key={project.slug}

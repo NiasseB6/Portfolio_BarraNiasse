@@ -27,6 +27,7 @@ const projectTranslationKeys: Record<string, string> = {
   'exemple-ina': 'inaProjectExample',
   'exemple-deux': 'graphicIdentityExample',
   'exemple-trois': 'socialMediaCampaignExample',
+  'realisation-audiovisuelle': 'audiovisualExample',
 };
 
 function getProjectTranslationKey(project: Project) {

@@ -48,7 +48,7 @@ export const projects: Project[] = [
     shortDescription:
       '[EXEMPLE — À remplacer par une vraie réalisation] Courte description du projet et de son objectif.',
     period: '[Année]',
-    tools: ['[Outil 1]', '[Outil 2]'],
+    tools: ['[Outil 1]', '[Outil 2]', '[Outil 3]'],
     role: '[Votre rôle dans ce projet]',
     description:
       '[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.',
@@ -85,6 +85,23 @@ export const projects: Project[] = [
     period: '[Année]',
     tools: ['[Outil 1]'],
     role: '[Votre rôle]',
+    description: '[EXEMPLE] Description détaillée du projet.',
+    gallery: [
+      {
+        src: svgCover('PROJET 4', '#142347', '#2C4D9D'),
+        alt: 'Visuel provisoire du projet 4',
+      },
+    ],
+  },
+   {
+    slug: 'realisation-audiovisuelle',
+    title: 'Réalisation Audiovisuelle',
+    category: 'Projets personnels',
+    shortDescription:
+      "Conception et réalisation d'une vidéo clip de Dadju - Amour toxique",
+    period: '2026',
+    tools: ['Premier Pro', 'DaVinci Resolve', 'Filmora'],
+    role: 'Réalisateur, Monteur et Cadreur',
     description: '[EXEMPLE] Description détaillée du projet.',
     gallery: [
       {

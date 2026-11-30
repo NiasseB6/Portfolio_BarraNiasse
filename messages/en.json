@@ -121,33 +121,36 @@
     },
     "items": {
       "digitalCommunicationExample": {
-        "title": "[SAMPLE] Digital communications project",
-        "shortDescription": "[SAMPLE — Replace with an actual project] Brief description of the project and its goal.",
-        "period": "[Year]",
-        "description": "[SAMPLE] Detailed description: context, objectives, your contribution, and results if measurable. Remove this sample project and add your actual work here.",
+        "title": "Brand identity design, communication strategy, and social media campaign",
+        "shortDescription": "Design of visual communication materials for WeFès Com, with a focus on its graphic identity and visual consistency.",
+        "period": "2026",
+        "description": "Design of visual communication materials for WeFès Com, with a focus on its graphic identity and visual consistency.",
         "coverAlt": "Placeholder visual for project 1",
-        "role": "[Your role in this project]",
-        "tool1": "[Tool 1]",
-        "tool2": "[Tool 2]"
+        "role": "Community Manager and Social Media Manager",
+        "tool1": "Meta Business Suite",
+        "tool2": "Photoshop",
+        "tool3": "Metricool",
+        "tool4": "Illustrator"
       },
       "inaProjectExample": {
-        "title": "[SAMPLE] INA project",
-        "shortDescription": "[SAMPLE — Replace with an actual project] Brief description of the project and its goal.",
-        "period": "[Year]",
-        "description": "[SAMPLE] Detailed description: context, objectives, your contribution, and results if measurable. Remove this sample project and add your actual work here.",
-        "coverAlt": "Placeholder visual for project 1",
-        "role": "[Your role in this project]",
-        "tool1": "[Tool 1]",
-        "tool2": "[Tool 2]"
+        "title": "INA Website Redesign",
+        "shortDescription": "Redesign of the web interface through sketching, UX/UI design, and interactive prototyping.",
+        "period": "2026",
+        "description": "Redesign of the web interface through sketching, UX/UI design, and interactive prototyping.",
+        "coverAlt": "Placeholder visual for project 2",
+        "role": "Web Designer",
+        "tool1": "Figma",
+        "tool2": "Sketch",
+        "tool3": "Balsamic"
       },
       "graphicIdentityExample": {
-        "title": "[SAMPLE] Graphic design guidelines",
-        "shortDescription": "[SAMPLE — Replace this] Brief description of the visual identity project.",
-        "period": "[Year]",
+        "title": "Dakar 2026 — Youth Olympic Games Visual Identity",
+        "shortDescription": "Design of graphic materials and adaptation of the visual identity for the Dakar 2026 Youth Olympic Games.",
+        "period": "2026",
         "description": "[SAMPLE] Detailed project description.",
         "coverAlt": "Placeholder visual for project 2",
-        "role": "[Your role]",
-        "tool1": "[Tool 1]"
+        "role": "Graphic Designer",
+        "tool1": "Adobe Creative Suite (Photoshop, Illustrator, InDesign)"
       },
       "socialMediaCampaignExample": {
         "title": "[SAMPLE] Social media campaign",
@@ -157,6 +160,17 @@
         "coverAlt": "Placeholder visual for project 3",
         "role": "[Your role]",
         "tool1": "[Tool 1]"
+      },
+      "audiovisualExample": {
+        "title": "Audiovisual production",
+        "shortDescription": "Concept and production of Dadju's music video \"Amour toxique\".",
+        "period": "2026",
+        "description": "[SAMPLE] Detailed project description.",
+        "coverAlt": "Placeholder visual for the audiovisual project",
+        "role": "Director, editor, and camera operator",
+        "tool1": "Premiere Pro",
+        "tool2": "DaVinci Resolve",
+        "tool3": "Filmora"
       }
     }
   }

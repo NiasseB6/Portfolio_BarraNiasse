@@ -122,9 +122,9 @@
     "items": {
       "digitalCommunicationExample": {
         "title": "Création d'identité, stratégie de communication et campagne Social Media",
-        "shortDescription": "[EXEMPLE — À remplacer par une vraie réalisation] Courte description du projet et de son objectif.",
+        "shortDescription": "Conception de supports de communication visuelle pour WeFès Com, avec un accent sur l'identité graphique et la cohérence visuelle.",
         "period": "2026",
-        "description": "[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.",
+        "description": "Conception de supports de communication visuelle pour WeFès Com, avec un accent sur l'identité graphique et la cohérence visuelle.",
         "coverAlt": "Visuel provisoire du projet 1",
         "role": "Community Manager et Social Media Manager",
         "tool1": "Meta business Suite",
@@ -134,22 +134,23 @@
       },
       "inaProjectExample": {
         "title": "Refonte du site web INA",
-        "shortDescription": "[EXEMPLE — À remplacer par une vraie réalisation] Courte description du projet et de son objectif.",
+        "shortDescription": "Refonte de l'interface web à travers le sketching, la conception UX/UI et le prototypage interactif",
         "period": "2026",
-        "description": "[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.",
-        "coverAlt": "Visuel provisoire du projet 1",
+        "description": "Refonte de l'interface web à travers le sketching, la conception UX/UI et le prototypage interactif",
+        "coverAlt": "Visuel provisoire du projet 2",
         "role": "Designer Web",
         "tool1": "Figma",
-        "tool2": "Sketch"
+        "tool2": "Sketch",
+        "tool3":"Balsamic"
       },
       "graphicIdentityExample": {
-        "title": "[EXEMPLE] Charte graphique",
-        "shortDescription": "[EXEMPLE — À remplacer] Courte description du projet d’identité visuelle.",
-        "period": "[Année]",
+        "title": "Dakar 2026 — Identité visuelle Jeux Olympiques de la Jeunesse",
+        "shortDescription": "Conception de supports graphiques et déclinaison de l'identité visuelle des Jeux Olympiques de la Jeunesse Dakar 2026.",
+        "period": "2026",
         "description": "[EXEMPLE] Description détaillée du projet.",
         "coverAlt": "Visuel provisoire du projet 2",
-        "role": "[Votre rôle]",
-        "tool1": "[Outil 1]"
+        "role": "Graphique Designer",
+        "tool1": "Pack Adobe (Photoshop, Illustrator, InDesign)"
       },
       "socialMediaCampaignExample": {
         "title": "[EXEMPLE] Campagne social media",
@@ -159,6 +160,17 @@
         "coverAlt": "Visuel provisoire du projet 3",
         "role": "[Votre rôle]",
         "tool1": "[Outil 1]"
+      },
+      "audiovisualExample": {
+        "title": "Réalisation Audiovisuelle",
+        "shortDescription": "Conception et réalisation du clip vidéo de Dadju, « Amour toxique ».",
+        "period": "2026",
+        "description": "[EXEMPLE] Description détaillée du projet.",
+        "coverAlt": "Visuel provisoire du projet 3",
+        "role": "Réalisateur, Monteur et Cadreur",
+        "tool1": "Premier Pro",
+        "tool2": "Davinci Resolve",
+        "tool3":"Filmora"
       }
     }
   }

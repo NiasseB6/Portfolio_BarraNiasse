@@ -28,11 +28,15 @@ export default function Education() {
                 <h3 className="mt-5 font-heading text-lg font-semibold leading-snug">
                   {item.name}
                 </h3>
-                <p className="mt-0.5 text-sm text-brand-300">{item.organization}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-                {item.skills.length > 0 && (
+                {item.organization && (
+                  <p className="mt-0.5 text-sm text-brand-300">{item.organization}</p>
+                )}
+                {item.description && (
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                )}
+                {item.skills && item.skills.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {item.skills.map((skill) => (
                       <span

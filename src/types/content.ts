@@ -18,18 +18,19 @@ export interface Project {
   title: string;
   category: ProjectCategory;
   shortDescription: string;
-  period: string;
-  tools: string[];
-  role: string;
+  period?: string;
+  tools?: string[];
+  role?: string;
   description: string;
   gallery: ProjectImage[];
-  externalUrl?: string;
+  projectUrl?: string;
+  codeUrl?: string;
 }
 
 export interface Skill {
   id: string;
   name: string;
-  description: string;
+  description?: string;
   icon: string;
   category: string;
 }
@@ -39,16 +40,16 @@ export interface Experience {
   organization: string;
   role: string;
   period: string;
-  missions: string[];
+  missions?: string[];
 }
 
 export interface EducationItem {
   id: string;
   name: string;
-  organization: string;
+  organization?: string;
   year: string;
-  description: string;
-  skills: string[];
+  description?: string;
+  skills?: string[];
 }
 
 export interface Profile {
@@ -58,12 +59,13 @@ export interface Profile {
   tagline: string;
   about: {
     intro: string[];
-    vision: string;
-    goals: string[];
+    interests?: string[];
   };
   location: string;
   email: string;
   phone: string;
+  whatsapp?: string;
+  cvUrl?: string;
   linkedin: string;
   socials: { label: string; url: string }[];
 }

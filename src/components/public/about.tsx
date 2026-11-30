@@ -50,26 +50,24 @@ export default function About() {
               </p>
             ))}
 
-            <blockquote className="card-surface border-l-2 border-l-ember-500 p-5 font-heading text-lg font-medium leading-relaxed text-foreground">
-              “{profile.about.vision}”
-            </blockquote>
-
-            <div>
-              <h3 className="font-heading text-lg font-semibold">
-                Objectifs professionnels
-              </h3>
-              <ul className="mt-3 space-y-2.5">
-                {profile.about.goals.map((goal, index) => (
-                  <li key={index} className="flex items-start gap-2.5 text-muted-foreground">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-ember-400"
-                      aria-hidden
-                    />
-                    <span>{goal}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {profile.about.interests && profile.about.interests.length > 0 && (
+              <div>
+                <h3 className="font-heading text-lg font-semibold">
+                  Centres d&apos;intérêt
+                </h3>
+                <ul className="mt-3 space-y-2.5">
+                  {profile.about.interests.map((interest, index) => (
+                    <li key={index} className="flex items-start gap-2.5 text-muted-foreground">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-ember-400"
+                        aria-hidden
+                      />
+                      <span>{interest}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </Reveal>
         </div>
       </div>

@@ -63,9 +63,11 @@ export default function Skills() {
                 <h3 className="mt-5 font-heading text-lg font-semibold">
                   {skill.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {skill.description}
-                </p>
+                {skill.description && (
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {skill.description}
+                  </p>
+                )}
               </motion.article>
             );
           })}

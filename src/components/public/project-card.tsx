@@ -45,7 +45,9 @@ export default function ProjectCard({
           <h3 className="font-heading text-lg font-semibold leading-snug">
             {project.title}
           </h3>
-          <span className="shrink-0 text-xs text-muted-foreground">{project.period}</span>
+          {project.period && (
+            <span className="shrink-0 text-xs text-muted-foreground">{project.period}</span>
+          )}
         </div>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {project.shortDescription}

@@ -67,20 +67,22 @@ export default function Experience() {
                       {experience.period}
                     </span>
                   </div>
-                  <ul className="mt-4 space-y-2">
-                    {experience.missions.map((mission, missionIndex) => (
-                      <li
-                        key={missionIndex}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ember-400"
-                        />
-                        <span>{mission}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {experience.missions && experience.missions.length > 0 && (
+                    <ul className="mt-4 space-y-2">
+                      {experience.missions.map((mission, missionIndex) => (
+                        <li
+                          key={missionIndex}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                        >
+                          <span
+                            aria-hidden
+                            className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ember-400"
+                          />
+                          <span>{mission}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </motion.li>
             ))}

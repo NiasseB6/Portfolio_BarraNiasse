@@ -17,13 +17,6 @@ export const profile: Profile = {
       
       'J’aborde le digital avec créativité, curiosité et un esprit orienté solutions. Ma polyvalence, ma capacité d’adaptation et mon envie d’apprendre me permettent d’aborder chaque projet avec engagement et professionnalisme. Aujourd’hui, je souhaite mettre mes compétences au service d’entreprises ambitieuses, contribuer à leurs projets digitaux et continuer à développer mon expertise.',
     ],
-    vision:
-      'Pour moi, une communication digitale réussie allie créativité, stratégie et proximité pour créer de l’impact et des relations durables.',
-    goals: [
-      '[Objectif professionnel 1]',
-      '[Objectif professionnel 2]',
-      '[Objectif professionnel 3]',
-    ],
   },
   location: 'Sénégal',
   email: 'barraniasse6@outlook.com',

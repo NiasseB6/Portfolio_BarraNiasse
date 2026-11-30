@@ -118,7 +118,7 @@ export default function ProjectModal({
                     <span className="rounded-full border border-edge px-3 py-1 uppercase tracking-wider">
                       {project.category}
                     </span>
-                    <span>{project.period}</span>
+                    {project.period && <span>{project.period}</span>}
                   </div>
                   <DialogTitle className="mt-3 font-heading text-2xl font-semibold">
                     {project.title}
@@ -132,29 +132,35 @@ export default function ProjectModal({
                   {project.description}
                 </p>
 
-                <dl className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <div className="card-surface p-4">
-                    <dt className="text-xs uppercase tracking-wider text-muted-foreground">
-                      Rôle joué
-                    </dt>
-                    <dd className="mt-1.5 text-sm text-foreground">{project.role}</dd>
-                  </div>
-                  <div className="card-surface p-4">
-                    <dt className="text-xs uppercase tracking-wider text-muted-foreground">
-                      Outils et technologies
-                    </dt>
-                    <dd className="mt-2 flex flex-wrap gap-1.5">
-                      {project.tools.map((tool) => (
-                        <span
-                          key={tool}
-                          className="rounded-full border border-edge bg-surface px-2.5 py-1 text-xs text-muted-foreground"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                </dl>
+                {(project.role || (project.tools && project.tools.length > 0)) && (
+                  <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+                    {project.role && (
+                      <div className="card-surface p-4">
+                        <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+                          Rôle joué
+                        </dt>
+                        <dd className="mt-1.5 text-sm text-foreground">{project.role}</dd>
+                      </div>
+                    )}
+                    {project.tools && project.tools.length > 0 && (
+                      <div className="card-surface p-4">
+                        <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+                          Outils et technologies
+                        </dt>
+                        <dd className="mt-2 flex flex-wrap gap-1.5">
+                          {project.tools.map((tool) => (
+                            <span
+                              key={tool}
+                              className="rounded-full border border-edge bg-surface px-2.5 py-1 text-xs text-muted-foreground"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
 
                 {count > 1 && (
                   <div className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-5">
@@ -182,15 +188,26 @@ export default function ProjectModal({
                   </div>
                 )}
 
-                {project.externalUrl && (
+                {project.projectUrl && (
                   <a
-                    href={project.externalUrl}
+                    href={project.projectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-400 transition hover:text-ember-300"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden />
-                    Voir le projet en ligne
+                    Voir le projet
+                  </a>
+                )}
+                {project.codeUrl && (
+                  <a
+                    href={project.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-400 transition hover:text-ember-300"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden />
+                    Voir le code
                   </a>
                 )}
               </div>

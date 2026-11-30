@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, X } from 'lucide-react';
-import type { Project } from '@/lib/types';
+import type { Project } from '@/types/content';
 
 export default function ProjectModal({
   project,

@@ -1,6 +1,6 @@
 import { GraduationCap } from 'lucide-react';
 import { education } from '@/data/education';
-import { Reveal } from '@/components/site/motion';
+import { Reveal } from '@/components/public/motion';
 
 export default function Education() {
   return (

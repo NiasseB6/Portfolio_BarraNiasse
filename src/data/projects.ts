@@ -1,4 +1,4 @@
-import type { Project, ProjectCategory } from '@/lib/types';
+import type { Project, ProjectCategory } from '@/types/content';
 
 /**
  * CONTENU PROVISOIRE — structure prête à recevoir vos VRAIES réalisations.

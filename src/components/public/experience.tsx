@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
 import { experiences } from '@/data/experiences';
-import { Reveal } from '@/components/site/motion';
+import { Reveal } from '@/components/public/motion';
 
 export default function Experience() {
   const timelineRef = useRef<HTMLOListElement>(null);

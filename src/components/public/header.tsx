@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
-import { ThemeSwitch } from '@/components/site/theme';
+import { ThemeSwitch } from '@/components/public/theme';
 
 const navItems = [
   { id: 'accueil', label: 'Accueil' },

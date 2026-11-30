@@ -4,14 +4,14 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
-import { fadeUp, staggerContainer } from '@/components/site/motion';
+import { fadeUp, staggerContainer } from '@/components/public/motion';
 import {
   FigmaIcon,
   IllustratorIcon,
   TrelloIcon,
   NotionIcon,
   PhotoshopIcon,
-} from '@/components/site/tool-icons';
+} from '@/components/public/tool-icons';
 
 export default function Hero() {
   return (

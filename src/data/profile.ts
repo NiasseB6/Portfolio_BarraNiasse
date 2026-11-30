@@ -1,4 +1,4 @@
-import type { Profile } from '@/lib/types';
+import type { Profile } from '@/types/content';
 
 /**
  * CONTENU PROVISOIRE — remplacez les valeurs entre crochets par vos

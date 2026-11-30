@@ -1,4 +1,4 @@
-import type { Experience } from '@/lib/types';
+import type { Experience } from '@/types/content';
 
 /** CONTENU PROVISOIRE — renseignez vos expériences réelles. */
 export const experiences: Experience[] = [

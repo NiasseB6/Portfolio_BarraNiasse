@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { Reveal } from '@/components/site/motion';
+import { Reveal } from '@/components/public/motion';
 
 export default function About() {
   return (

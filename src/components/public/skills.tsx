@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { skills } from '@/data/skills';
-import { Reveal } from '@/components/site/motion';
+import { Reveal } from '@/components/public/motion';
 
 const iconMap: Record<string, LucideIcon> = {
   Megaphone,

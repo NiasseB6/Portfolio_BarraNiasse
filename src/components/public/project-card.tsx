@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import type { Project } from '@/lib/types';
+import type { Project } from '@/types/content';
 
 export default function ProjectCard({
   project,

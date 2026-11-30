@@ -1,4 +1,4 @@
-import type { EducationItem } from '@/lib/types';
+import type { EducationItem } from '@/types/content';
 
 /** CONTENU PROVISOIRE — renseignez vos formations et certifications réelles. */
 export const education: EducationItem[] = [

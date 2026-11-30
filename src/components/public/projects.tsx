@@ -3,10 +3,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { projects, projectCategories } from '@/data/projects';
-import type { Project } from '@/lib/types';
-import ProjectCard from '@/components/site/project-card';
-import ProjectModal from '@/components/site/project-modal';
-import { Reveal } from '@/components/site/motion';
+import type { Project } from '@/types/content';
+import ProjectCard from '@/components/public/project-card';
+import ProjectModal from '@/components/public/project-modal';
+import { Reveal } from '@/components/public/motion';
 
 type Filter = 'Tous' | (typeof projectCategories)[number];
 

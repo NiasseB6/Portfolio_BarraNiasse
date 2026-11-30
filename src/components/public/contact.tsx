@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone, Linkedin } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { Reveal } from '@/components/site/motion';
-import ContactForm from '@/components/site/contact-form';
+import { Reveal } from '@/components/public/motion';
+import ContactForm from '@/components/public/contact-form';
 
 export default function Contact() {
   const items = [

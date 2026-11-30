@@ -1,4 +1,4 @@
-import type { Skill } from '@/lib/types';
+import type { Skill } from '@/types/content';
 
 /**
  * CONTENU PROVISOIRE — adaptez les descriptions à votre parcours réel.

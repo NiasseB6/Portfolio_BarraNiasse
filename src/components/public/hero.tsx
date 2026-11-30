@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
 import { fadeUp, staggerContainer } from '@/components/public/motion';
@@ -14,6 +15,8 @@ import {
 } from '@/components/public/tool-icons';
 
 export default function Hero() {
+  const t = useTranslations('hero');
+
   return (
     <section
       id="accueil"
@@ -36,7 +39,7 @@ export default function Hero() {
         <motion.div variants={staggerContainer} initial="hidden" animate="visible">
           <motion.p variants={fadeUp} className="eyebrow">
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
-            Portfolio professionnel
+            {t('eyebrow')}
           </motion.p>
 
           <motion.h1
@@ -54,7 +57,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            {profile.tagline}
+            {t('tagline')}
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
@@ -64,7 +67,7 @@ export default function Hero() {
               className="bg-ember-500 text-[#0B0D12] hover:bg-ember-400"
             >
               <a href="#realisations" className="gap-2">
-                Découvrir mes réalisations
+                {t('viewProjects')}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </a>
             </Button>
@@ -76,7 +79,7 @@ export default function Hero() {
             >
               <a href="#contact" className="gap-2">
                 <Mail className="h-4 w-4" aria-hidden />
-                Me contacter
+                {t('contactMe')}
               </a>
             </Button>
           </motion.div>
@@ -169,12 +172,12 @@ export default function Hero() {
 
       <motion.a
         href="#apropos"
-        aria-label="Faire défiler vers la section À propos"
+        aria-label={t('scrollToAboutLabel')}
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground sm:flex"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <span className="text-xs uppercase tracking-[0.2em]">Défiler</span>
+        <span className="text-xs uppercase tracking-[0.2em]">{t('scroll')}</span>
         <ArrowRight className="h-4 w-4 rotate-90" aria-hidden />
       </motion.a>
     </section>

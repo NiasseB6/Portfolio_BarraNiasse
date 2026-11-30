@@ -8,18 +8,21 @@ import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
 import LanguageSwitch from '@/components/public/language-switch';
 import { ThemeSwitch } from '@/components/public/theme';
+import { useTranslations } from 'next-intl';
 
 const navItems = [
-  { id: 'accueil', label: 'Accueil' },
-  { id: 'apropos', label: 'À propos' },
-  { id: 'competences', label: 'Compétences' },
-  { id: 'realisations', label: 'Réalisations' },
-  { id: 'experiences', label: 'Expériences' },
-  { id: 'formation', label: 'Formation' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'accueil', label: 'home' },
+  { id: 'apropos', label: 'about' },
+  { id: 'competences', label: 'skills' },
+  { id: 'realisations', label: 'projects' },
+  { id: 'experiences', label: 'experience' },
+  { id: 'formation', label: 'education' },
+  { id: 'contact', label: 'contact' },
 ];
 
 export default function Header() {
+  const tNav = useTranslations('nav');
+  const tHeader = useTranslations('header');
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('accueil');
@@ -87,13 +90,13 @@ export default function Header() {
         <Link
           href="#accueil"
           className="font-heading text-lg font-semibold tracking-tight"
-          aria-label="Retour en haut de page"
+          aria-label={tHeader('backToTopLabel')}
         >
           <span className="text-foreground">{profile.initials}</span>
           <span className="text-ember-500">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={tNav('mainNavigationLabel')}>
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -113,7 +116,7 @@ export default function Header() {
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                 />
               )}
-              <span className="relative">{item.label}</span>
+              <span className="relative">{tNav(item.label)}</span>
               <span
                 aria-hidden
                 className="absolute inset-x-3.5 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-300 to-ember-400 transition-transform duration-500 ease-out group-hover:scale-x-100"
@@ -133,7 +136,7 @@ export default function Header() {
           >
             <a href="#contact" className="gap-2">
               <Download className="h-4 w-4" aria-hidden />
-              Télécharger le CV
+              {tHeader('downloadCv')}
             </a>
           </Button>
 
@@ -141,7 +144,9 @@ export default function Header() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={
+              open ? tHeader('closeMenuLabel') : tHeader('openMenuLabel')
+            }
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-edge text-foreground lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -158,7 +163,10 @@ export default function Header() {
             transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="overflow-hidden border-b border-edge bg-night/95 backdrop-blur-md lg:hidden"
           >
-            <nav className="container-x flex flex-col gap-1 py-4" aria-label="Navigation mobile">
+            <nav
+              className="container-x flex flex-col gap-1 py-4"
+              aria-label={tNav('mobileNavigationLabel')}
+            >
               {navItems.map((item, index) => (
                 <motion.a
                   key={item.id}
@@ -176,7 +184,7 @@ export default function Header() {
                       : 'text-muted-foreground'
                   }`}
                 >
-                  {item.label}
+                  {tNav(item.label)}
                 </motion.a>
               ))}
               <a
@@ -185,7 +193,7 @@ export default function Header() {
                 className="mt-2 inline-flex items-center gap-2 rounded-xl border border-edge px-4 py-3 text-base text-foreground"
               >
                 <Download className="h-4 w-4" aria-hidden />
-                Télécharger le CV
+                {tHeader('downloadCv')}
               </a>
             </nav>
           </motion.div>

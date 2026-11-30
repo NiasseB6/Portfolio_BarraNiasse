@@ -2,5 +2,38 @@
   "language": {
     "switchLabel": "Passer le site en anglais",
     "switchTitle": "Passer le site en anglais"
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "experience": "Expériences",
+    "education": "Formation",
+    "contact": "Contact",
+    "mainNavigationLabel": "Navigation principale",
+    "mobileNavigationLabel": "Navigation mobile"
+  },
+  "header": {
+    "backToTopLabel": "Retour en haut de page",
+    "downloadCv": "Télécharger le CV",
+    "openMenuLabel": "Ouvrir le menu",
+    "closeMenuLabel": "Fermer le menu"
+  },
+  "hero": {
+    "eyebrow": "Portfolio professionnel",
+    "tagline": "Je suis spécialisé en communication digitale, marketing et création visuelle. J’accompagne les entreprises dans le développement de leur visibilité grâce à ma créativité, ma polyvalence et mon esprit d’innovation.",
+    "viewProjects": "Voir mes projets",
+    "contactMe": "Me contacter",
+    "scrollToAboutLabel": "Faire défiler vers la section À propos",
+    "scroll": "Défiler"
+  },
+  "footer": {
+    "copyright": "© {year} {name} — Tous droits réservés.",
+    "backToTop": "Retour en haut"
+  },
+  "theme": {
+    "enableLightMode": "Activer le mode clair",
+    "enableDarkMode": "Activer le mode sombre"
   }
 }

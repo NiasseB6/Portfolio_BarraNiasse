@@ -2,5 +2,38 @@
   "language": {
     "switchLabel": "Switch the site to French",
     "switchTitle": "Switch the site to French"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "contact": "Contact",
+    "mainNavigationLabel": "Main navigation",
+    "mobileNavigationLabel": "Mobile navigation"
+  },
+  "header": {
+    "backToTopLabel": "Back to top of page",
+    "downloadCv": "Download CV",
+    "openMenuLabel": "Open menu",
+    "closeMenuLabel": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "Professional portfolio",
+    "tagline": "I specialize in digital communications, marketing, and visual design. I help businesses grow their visibility through creativity, versatility, and an innovative mindset.",
+    "viewProjects": "View my projects",
+    "contactMe": "Contact me",
+    "scrollToAboutLabel": "Scroll to the About section",
+    "scroll": "Scroll"
+  },
+  "footer": {
+    "copyright": "© {year} {name} — All rights reserved.",
+    "backToTop": "Back to top"
+  },
+  "theme": {
+    "enableLightMode": "Enable light mode",
+    "enableDarkMode": "Enable dark mode"
   }
 }

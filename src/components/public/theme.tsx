@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 type Theme = 'dark' | 'light';
 
@@ -38,6 +39,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 export function ThemeSwitch() {
   const { theme, toggle } = useContext(ThemeContext);
+  const t = useTranslations('theme');
   const isDark = theme === 'dark';
 
   return (
@@ -45,7 +47,7 @@ export function ThemeSwitch() {
       type="button"
       role="switch"
       aria-checked={!isDark}
-      aria-label={isDark ? 'Activer le mode clair' : 'Activer le mode sombre'}
+      aria-label={isDark ? t('enableLightMode') : t('enableDarkMode')}
       onClick={toggle}
       className="relative inline-flex h-9 w-[4.25rem] items-center rounded-full border border-edge bg-surface/80 px-1 transition-colors duration-300"
     >

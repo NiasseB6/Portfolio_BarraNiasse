@@ -1,0 +1,112 @@
+'use client';
+
+import { useCallback, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { projects, projectCategories } from '@/data/projects';
+import type { Project } from '@/lib/types';
+import ProjectCard from '@/components/site/project-card';
+import ProjectModal from '@/components/site/project-modal';
+import { Reveal } from '@/components/site/motion';
+
+type Filter = 'Tous' | (typeof projectCategories)[number];
+
+export default function Projects() {
+  const [filter, setFilter] = useState<Filter>('Tous');
+  const [selected, setSelected] = useState<Project | null>(null);
+
+  const filtered = useMemo(
+    () =>
+      filter === 'Tous'
+        ? projects
+        : projects.filter((project) => project.category === filter),
+    [filter]
+  );
+
+  const navigate = useCallback(
+    (dir: 1 | -1) => {
+      if (!selected) return;
+      const list = filtered.length > 0 ? filtered : projects;
+      const currentIndex = list.findIndex((p) => p.slug === selected.slug);
+      if (currentIndex === -1) return;
+      const next = list[(currentIndex + dir + list.length) % list.length];
+      setSelected(next);
+    },
+    [selected, filtered]
+  );
+
+  return (
+    <section id="realisations" className="section-pad relative">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow">Réalisations</p>
+          <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+            Projets et <span className="text-ember-500">réalisations</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-muted-foreground">
+            La galerie ci-dessous contient des projets d’exemple clairement
+            identifiés : remplacez-les par vos vraies réalisations dans le
+            fichier de données dédié.
+          </p>
+        </Reveal>
+
+        <Reveal>
+          <div
+            className="mt-10 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filtrer les projets par catégorie"
+          >
+            {(['Tous', ...projectCategories] as Filter[]).map((category) => {
+              const isActive = filter === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setFilter(category)}
+                  aria-pressed={isActive}
+                  className={`relative rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
+                    isActive
+                      ? 'border-ember-500/60 text-foreground'
+                      : 'border-edge text-muted-foreground hover:border-brand-400/50 hover:text-foreground'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="filter-pill"
+                      className="absolute inset-0 rounded-full bg-ember-500/15"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        <motion.div layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                onOpen={setSelected}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {filtered.length === 0 && (
+          <p className="mt-12 text-center text-muted-foreground">
+            Aucun projet dans cette catégorie pour le moment.
+          </p>
+        )}
+      </div>
+
+      <ProjectModal
+        project={selected}
+        onClose={() => setSelected(null)}
+        onNavigate={navigate}
+      />
+    </section>
+  );
+}

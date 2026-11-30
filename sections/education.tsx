@@ -1,0 +1,54 @@
+import { GraduationCap } from 'lucide-react';
+import { education } from '@/data/education';
+import { Reveal } from '@/components/site/motion';
+
+export default function Education() {
+  return (
+    <section id="formation" className="section-pad relative">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow">Formation</p>
+          <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+            Formations et <span className="text-ember-500">certifications</span>
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {education.map((item) => (
+            <Reveal key={item.id}>
+              <article className="card-surface card-hover h-full p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-edge bg-night/60 text-ember-400">
+                    <GraduationCap className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="rounded-full border border-edge px-3 py-1 text-xs text-muted-foreground">
+                    {item.year}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-semibold leading-snug">
+                  {item.name}
+                </h3>
+                <p className="mt-0.5 text-sm text-brand-300">{item.organization}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+                {item.skills.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {item.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-edge bg-night/50 px-2.5 py-1 text-xs text-muted-foreground"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

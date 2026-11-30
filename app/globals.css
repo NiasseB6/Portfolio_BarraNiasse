@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thème sombre (défaut) — palette du site */
+:root {
+  --night: 226 27% 6%; /* #0B0D12 */
+  --surface: 218 34% 10%; /* #111722 */
+  --background: 226 27% 6%;
+  --foreground: 0 0% 96%; /* #F5F5F5 */
+  --muted-foreground: 218 10% 67%; /* #A0A8B5 */
+  --muted-ink: 218 10% 40%; /* placeholders */
+  --border: 220 18% 18%; /* #252B36 */
+  --input: 220 18% 18%;
+  --primary: 225 56% 40%; /* #2C4D9D */
+  --primary-foreground: 0 0% 98%;
+  --accent: 21 87% 53%; /* #ED6D21 */
+  --accent-foreground: 0 0% 8%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 21 87% 53%;
+  --radius: 0.75rem;
+  --grid-line: 255 255 255;
+  --selection-text: 226 27% 6%;
+}
+
+/* Thème clair */
+.light {
+  --night: 0 0% 98%; /* fond principal clair */
+  --surface: 220 25% 95%; /* cartes */
+  --background: 0 0% 98%;
+  --foreground: 226 27% 10%; /* texte principal sombre */
+  --muted-foreground: 220 10% 40%;
+  --muted-ink: 220 10% 55%;
+  --border: 220 15% 84%;
+  --input: 220 15% 84%;
+  --primary: 225 56% 40%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 21 87% 48%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 21 87% 48%;
+  --grid-line: 20 20 30;
+  --selection-text: 0 0% 100%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-night text-foreground font-body antialiased transition-colors duration-300;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.9);
+    color: hsl(var(--selection-text));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply py-24 sm:py-28 lg:py-32;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-ember-400;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-edge bg-surface/60 backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-[0_18px_50px_-20px_rgb(44_77_157_/_0.55)];
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-ember-500 after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

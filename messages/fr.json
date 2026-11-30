@@ -121,24 +121,26 @@
     },
     "items": {
       "digitalCommunicationExample": {
-        "title": "[EXEMPLE] Projet de communication digitale",
+        "title": "Création d'identité, stratégie de communication et campagne Social Media",
         "shortDescription": "[EXEMPLE — À remplacer par une vraie réalisation] Courte description du projet et de son objectif.",
-        "period": "[Année]",
+        "period": "2026",
         "description": "[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.",
         "coverAlt": "Visuel provisoire du projet 1",
-        "role": "[Votre rôle dans ce projet]",
-        "tool1": "[Outil 1]",
-        "tool2": "[Outil 2]"
+        "role": "Community Manager et Social Media Manager",
+        "tool1": "Meta business Suite",
+        "tool2": "Photoshop",
+        "tool3":"Metricool",
+        "tool4":"Illustrator"
       },
       "inaProjectExample": {
-        "title": "[EXEMPLE] Projet INA",
+        "title": "Refonte du site web INA",
         "shortDescription": "[EXEMPLE — À remplacer par une vraie réalisation] Courte description du projet et de son objectif.",
-        "period": "[Année]",
+        "period": "2026",
         "description": "[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.",
         "coverAlt": "Visuel provisoire du projet 1",
-        "role": "[Votre rôle dans ce projet]",
-        "tool1": "[Outil 1]",
-        "tool2": "[Outil 2]"
+        "role": "Designer Web",
+        "tool1": "Figma",
+        "tool2": "Sketch"
       },
       "graphicIdentityExample": {
         "title": "[EXEMPLE] Charte graphique",

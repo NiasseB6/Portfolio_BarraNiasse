@@ -25,15 +25,15 @@ const svgCover = (label: string, from: string, to: string) =>
 export const projects: Project[] = [
   {
     slug: 'exemple-un',
-    title: '[EXEMPLE] Projet de communication digitale',
+    title: 'Projet de communication digitale',
     category: 'Communication digitale',
     shortDescription:
-      '[EXEMPLE — À remplacer par une vraie réalisation] Courte description du projet et de son objectif.',
+      '[BARRA',
     period: '[Année]',
-    tools: ['[Outil 1]', '[Outil 2]'],
+    tools: ['[Outil 1]', '[Outil 2]', '[Outil 3]', '[Outil 4]'],
     role: '[Votre rôle dans ce projet]',
     description:
-      '[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.',
+      ' Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.',
     gallery: [
       {
         src: svgCover('PROJET 1', '#2C4D9D', '#ED6D21'),
@@ -54,8 +54,8 @@ export const projects: Project[] = [
       '[EXEMPLE] Description détaillée : contexte, objectifs, votre contribution, résultats obtenus si mesurables. Supprimez ce projet d’exemple et ajoutez vos réalisations réelles ici.',
     gallery: [
       {
-        src: svgCover('PROJET 1', '#2C4D9D', '#ED6D21'),
-        alt: 'Visuel provisoire du projet 1',
+        src: svgCover('PROJET 2', '#2C4D9D', '#ED6D21'),
+        alt: 'Visuel provisoire du projet 2',
       },
     ],
   },
@@ -71,25 +71,25 @@ export const projects: Project[] = [
     description: '[EXEMPLE] Description détaillée du projet.',
     gallery: [
       {
-        src: svgCover('PROJET 2', '#ED6D21', '#2C4D9D'),
-        alt: 'Visuel provisoire du projet 2',
+        src: svgCover('PROJET 3', '#ED6D21', '#2C4D9D'),
+        alt: 'Visuel provisoire du projet 3',
       },
     ],
   },
   {
     slug: 'exemple-trois',
-    title: '[EXEMPLE] Campagne social media',
+    title: 'Création de l\'identité, stratégie de communication et campagne Social Media',
     category: 'Social Media',
     shortDescription:
-      '[EXEMPLE — À remplacer] Courte description de la campagne.',
+      'Création de l\'identité, stratégie de communication et campagne Social Media',
     period: '[Année]',
     tools: ['[Outil 1]'],
     role: '[Votre rôle]',
     description: '[EXEMPLE] Description détaillée du projet.',
     gallery: [
       {
-        src: svgCover('PROJET 3', '#142347', '#2C4D9D'),
-        alt: 'Visuel provisoire du projet 3',
+        src: svgCover('PROJET 4', '#142347', '#2C4D9D'),
+        alt: 'Visuel provisoire du projet 4',
       },
     ],
   },

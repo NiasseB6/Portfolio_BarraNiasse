@@ -44,5 +44,48 @@
     "introFirst": "I create digital communication strategies and creative content to help businesses strengthen their visibility, grow their online presence, and enhance their brand image.",
     "introSecond": "I approach digital work with creativity, curiosity, and a solution-oriented mindset. My versatility, adaptability, and willingness to learn allow me to take on every project with commitment and professionalism. Today, I want to put my skills to work for ambitious businesses, contribute to their digital projects, and continue developing my expertise.",
     "interestsTitle": "Areas of interest"
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "headingLead": "What I bring to",
+    "headingHighlight": "the table",
+    "intro": "Seven skill areas, from communication strategy to content production. Descriptions can be tailored to reflect your experience.",
+    "items": {
+      "digitalCommunication": {
+        "name": "Digital Communications",
+        "category": "Digital Communications",
+        "description": "[Describe your practice: communication strategy, editorial guidelines, brand consistency…]"
+      },
+      "communityManagement": {
+        "name": "Community Management",
+        "category": "Community Management",
+        "description": "[Community engagement, moderation, audience relations, reporting…]"
+      },
+      "contentCreation": {
+        "name": "Content Creation",
+        "category": "Content Creation",
+        "description": "[Writing, photography, video editing, newsletters, social media formats…]"
+      },
+      "graphicDesign": {
+        "name": "Graphic Design",
+        "category": "Graphic Design",
+        "description": "[Visual identities, print and digital assets, brand guidelines…]"
+      },
+      "digitalMarketing": {
+        "name": "Digital Marketing",
+        "category": "Digital Marketing",
+        "description": "[Campaigns, email marketing, SEO, performance analysis…]"
+      },
+      "digitalProjectManagement": {
+        "name": "Digital Project Management",
+        "category": "Digital Project Management",
+        "description": "[Scoping, stakeholder coordination, scheduling, budget tracking…]"
+      },
+      "toolsAndSoftware": {
+        "name": "Tools and Software",
+        "category": "Tools and Software",
+        "description": "[List your tools: Adobe Creative Suite, Figma, Canva, social media platforms, analytics tools…]"
+      }
+    }
   }
 }

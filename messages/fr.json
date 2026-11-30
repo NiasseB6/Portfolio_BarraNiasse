@@ -44,5 +44,48 @@
     "introFirst": "Je conçois des stratégies de communication digitale et des contenus créatifs pour aider les entreprises à renforcer leur visibilité, développer leur présence en ligne et valoriser leur image de marque",
     "introSecond": "J’aborde le digital avec créativité, curiosité et un esprit orienté solutions. Ma polyvalence, ma capacité d’adaptation et mon envie d’apprendre me permettent d’aborder chaque projet avec engagement et professionnalisme. Aujourd’hui, je souhaite mettre mes compétences au service d’entreprises ambitieuses, contribuer à leurs projets digitaux et continuer à développer mon expertise.",
     "interestsTitle": "Centres d'intérêt"
+  },
+  "skills": {
+    "eyebrow": "Compétences",
+    "headingLead": "Ce que je mets en",
+    "headingHighlight": "œuvre",
+    "intro": "Sept domaines de compétences, du pilotage de la communication à la production des supports. Les descriptions sont à personnaliser avec votre pratique réelle.",
+    "items": {
+      "digitalCommunication": {
+        "name": "Communication digitale",
+        "category": "Communication digitale",
+        "description": "[Décrivez votre pratique : stratégie de communication, ligne éditoriale, cohérence de marque…]"
+      },
+      "communityManagement": {
+        "name": "Community Management",
+        "category": "Community Management",
+        "description": "[Animation de communautés, modération, relation avec les abonnés, reporting…]"
+      },
+      "contentCreation": {
+        "name": "Création de contenu",
+        "category": "Création de contenu",
+        "description": "[Rédaction, captation, montage vidéo, newsletters, formats social media…]"
+      },
+      "graphicDesign": {
+        "name": "Design graphique",
+        "category": "Design graphique",
+        "description": "[Identités visuelles, supports print et digitaux, chartes graphiques…]"
+      },
+      "digitalMarketing": {
+        "name": "Marketing digital",
+        "category": "Marketing digital",
+        "description": "[Campagnes, emailing, SEO, analyse de performance…]"
+      },
+      "digitalProjectManagement": {
+        "name": "Gestion de projets digitaux",
+        "category": "Gestion de projets digitaux",
+        "description": "[Cadrage, coordination des intervenants, planning, suivi budgétaire…]"
+      },
+      "toolsAndSoftware": {
+        "name": "Outils et logiciels",
+        "category": "Outils et logiciels",
+        "description": "[Listez vos outils : suite Adobe, Figma, Canva, plateformes social media, outils d’analytics…]"
+      }
+    }
   }
 }

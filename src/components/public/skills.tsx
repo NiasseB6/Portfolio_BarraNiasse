@@ -11,6 +11,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { skills } from '@/data/skills';
 import { Reveal } from '@/components/public/motion';
 
@@ -24,25 +25,40 @@ const iconMap: Record<string, LucideIcon> = {
   Wrench,
 };
 
+const skillTranslationKeys: Record<string, string> = {
+  'com-digitale': 'digitalCommunication',
+  'community-management': 'communityManagement',
+  'creation-contenu': 'contentCreation',
+  'design-graphique': 'graphicDesign',
+  'marketing-digital': 'digitalMarketing',
+  'gestion-projets': 'digitalProjectManagement',
+  outils: 'toolsAndSoftware',
+};
+
 export default function Skills() {
+  const t = useTranslations('skills');
+
   return (
     <section id="competences" className="section-pad relative bg-surface/30">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Compétences</p>
+          <p className="eyebrow">{t('eyebrow')}</p>
           <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Ce que je mets en <span className="text-ember-500">œuvre</span>
+            {t('headingLead')} <span className="text-ember-500">{t('headingHighlight')}</span>
           </h2>
           <p className="mt-4 max-w-xl text-muted-foreground">
-            Sept domaines de compétences, du pilotage de la communication à la
-            production des supports. Les descriptions sont à personnaliser
-            avec votre pratique réelle.
+            {t('intro')}
           </p>
         </Reveal>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill, index) => {
             const Icon = iconMap[skill.icon] ?? Palette;
+            const translationKey = skillTranslationKeys[skill.id];
+            if (!translationKey) {
+              throw new Error(`Missing skills translation for "${skill.id}".`);
+            }
+
             return (
               <motion.article
                 key={skill.id}
@@ -57,15 +73,15 @@ export default function Skills() {
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="rounded-full border border-edge px-2.5 py-1 text-[11px] uppercase tracking-wider text-muted-foreground">
-                    {skill.category}
+                    {t(`items.${translationKey}.category`)}
                   </span>
                 </div>
                 <h3 className="mt-5 font-heading text-lg font-semibold">
-                  {skill.name}
+                  {t(`items.${translationKey}.name`)}
                 </h3>
                 {skill.description && (
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {skill.description}
+                    {t(`items.${translationKey}.description`)}
                   </p>
                 )}
               </motion.article>

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
+import LanguageSwitch from '@/components/public/language-switch';
 import { ThemeSwitch } from '@/components/public/theme';
 
 const navItems = [
@@ -122,6 +123,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitch />
           <ThemeSwitch />
           <Button
             asChild

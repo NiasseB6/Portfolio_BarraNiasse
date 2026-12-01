@@ -67,7 +67,7 @@ const config: Config = {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'grid-pattern':
-          'linear-gradient(to right, rgb(var(--grid-line) / 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--grid-line) / 0.04) 1px, transparent 1px)',
+          'linear-gradient(to right, rgb(var(--grid-line) / 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--grid-line) / 0.08) 1px, transparent 1px)',
       },
       keyframes: {
         'accordion-down': {

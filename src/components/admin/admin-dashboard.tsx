@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   BriefcaseBusiness,
   Check,
   Circle,
+  ExternalLink,
   FolderKanban,
   LayoutDashboard,
   LogOut,
@@ -452,12 +454,20 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
             Gérez les contenus de votre portfolio depuis un seul espace.
           </p>
         </div>
-        <form action={logoutAction}>
-          <Button type="submit" variant="outline">
-            <LogOut className="mr-2 h-4 w-4" aria-hidden />
-            Se déconnecter
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline">
+            <Link href="/" prefetch={false}>
+              <ExternalLink className="mr-2 h-4 w-4" aria-hidden />
+              Voir le site
+            </Link>
           </Button>
-        </form>
+          <form action={logoutAction}>
+            <Button type="submit" variant="outline">
+              <LogOut className="mr-2 h-4 w-4" aria-hidden />
+              Se déconnecter
+            </Button>
+          </form>
+        </div>
       </header>
 
       {notice && (

@@ -31,10 +31,10 @@ Le site est visible sur http://localhost:3000.
 ## Base de données Supabase
 
 Pour une nouvelle base, exécutez le schéma
-[001_schema (2).sql](./.github/supabase/migrations/001_schema%20(2).sql)
+[001_schema (2).sql](<./supabase/migrations/001_schema%20(2).sql>)
 dans le SQL Editor de Supabase. Pour une base existante, exécutez les migrations
-[002_contact_messages.sql](./.github/supabase/migrations/002_contact_messages.sql)
-et [003_competence_tools.sql](./.github/supabase/migrations/003_competence_tools.sql)
+[002_contact_messages.sql](./supabase/migrations/002_contact_messages.sql)
+et [003_competence_tools.sql](./supabase/migrations/003_competence_tools.sql)
 pour mettre à jour les messages et ajouter les outils aux compétences.
 
 ## Vérifier les couleurs et les polices

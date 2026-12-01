@@ -1,15 +1,23 @@
 import { GraduationCap } from 'lucide-react';
-import { education } from '@/data/education';
+import { getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/public/motion';
+import type { EducationItem } from '@/types/content';
 
-export default function Education() {
+export default async function Education({
+  education,
+}: {
+  education: EducationItem[];
+}) {
+  const t = await getTranslations('education');
+
   return (
     <section id="formation" className="section-pad relative">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Formation</p>
+          <p className="eyebrow">{t('eyebrow')}</p>
           <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Formations et <span className="text-ember-500">certifications</span>
+            {t('headingLead')}{' '}
+            <span className="text-ember-500">{t('headingHighlight')}</span>
           </h2>
         </Reveal>
 

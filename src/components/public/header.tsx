@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { profile } from '@/data/profile';
 import LanguageSwitch from '@/components/public/language-switch';
 import { ThemeSwitch } from '@/components/public/theme';
 import { useTranslations } from 'next-intl';
@@ -20,7 +19,13 @@ const navItems = [
   { id: 'contact', label: 'contact' },
 ];
 
-export default function Header() {
+export default function Header({
+  initials,
+  cvUrl,
+}: {
+  initials: string;
+  cvUrl: string | null;
+}) {
   const tNav = useTranslations('nav');
   const tHeader = useTranslations('header');
   const [scrolled, setScrolled] = useState(false);
@@ -103,11 +108,11 @@ export default function Header() {
           className="font-heading text-lg font-semibold tracking-tight"
           aria-label={tHeader('backToTopLabel')}
         >
-          <span className="text-foreground">{profile.initials}</span>
+          <span className="text-foreground">{initials}</span>
           <span className="text-ember-500">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={tNav('mainNavigationLabel')}>
+        <nav className="hidden items-center gap-1 xl:flex" aria-label={tNav('mainNavigationLabel')}>
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -143,10 +148,10 @@ export default function Header() {
             asChild
             variant="outline"
             size="sm"
-            className="hidden border-edge bg-transparent text-foreground hover:bg-surface hover:text-foreground sm:inline-flex"
+            className="hidden border-edge bg-transparent text-foreground hover:bg-surface hover:text-foreground xl:inline-flex"
           >
             <a
-              href="/cv-barra-niasse.pdf"
+              href={cvUrl ?? '/cv-barra-niasse.pdf'}
               download
               aria-label={tHeader('downloadCvLabel')}
               className="gap-2"
@@ -163,7 +168,7 @@ export default function Header() {
             aria-label={
               open ? tHeader('closeMenuLabel') : tHeader('openMenuLabel')
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-edge text-foreground lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-edge text-foreground xl:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -177,7 +182,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-b border-edge bg-night/95 backdrop-blur-md lg:hidden"
+            className="overflow-hidden border-b border-edge bg-night/95 backdrop-blur-md xl:hidden"
           >
             <nav
               className="container-x flex flex-col gap-1 py-4"
@@ -187,9 +192,17 @@ export default function Header() {
                 <motion.a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={() => {
+                  onClick={(event) => {
+                    event.preventDefault();
+                    document.body.style.overflow = '';
                     lockNav(item.id);
                     setOpen(false);
+                    window.history.pushState(null, '', `#${item.id}`);
+                    window.requestAnimationFrame(() => {
+                      document
+                        .getElementById(item.id)
+                        ?.scrollIntoView({ block: 'start' });
+                    });
                   }}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -204,7 +217,7 @@ export default function Header() {
                 </motion.a>
               ))}
               <a
-                href="/cv-barra-niasse.pdf"
+                href={cvUrl ?? '/cv-barra-niasse.pdf'}
                 download
                 aria-label={tHeader('downloadCvLabel')}
                 onClick={() => setOpen(false)}

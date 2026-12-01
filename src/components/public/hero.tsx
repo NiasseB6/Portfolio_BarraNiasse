@@ -4,8 +4,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Mail, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { profile } from '@/data/profile';
 import { fadeUp, staggerContainer } from '@/components/public/motion';
+import type { ProfilContent } from '@/lib/content';
 import {
   FigmaIcon,
   IllustratorIcon,
@@ -14,7 +14,7 @@ import {
   PhotoshopIcon,
 } from '@/components/public/tool-icons';
 
-export default function Hero() {
+export default function Hero({ profil }: { profil: ProfilContent }) {
   const t = useTranslations('hero');
   const shouldReduceMotion = useReducedMotion();
 
@@ -51,10 +51,10 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-5 font-heading text-4xl font-semibold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Barra NIASSE
+            {profil.nom}
             <span className="text-ember-500">.</span>
             <span className="mt-3 block bg-gradient-to-r from-brand-300 via-brand-200 to-ember-400 bg-clip-text text-2xl font-medium text-transparent sm:text-3xl lg:text-4xl">
-              {profile.title}
+              {profil.titre}
             </span>
           </motion.h1>
 
@@ -62,7 +62,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            {t('tagline')}
+            {profil.accroche}
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">

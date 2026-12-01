@@ -111,7 +111,8 @@ create table public.messages (
   id uuid primary key default gen_random_uuid(),
   nom text not null check (char_length(nom) between 1 and 100),
   email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and char_length(email) <= 150),
-  message text not null check (char_length(message) between 1 and 2000),
+  sujet text not null default 'Sans sujet' check (char_length(sujet) between 3 and 150),
+  message text not null check (char_length(message) between 20 and 2000),
   lu boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -165,7 +166,8 @@ create policy "lecture publique projets publies" on public.projets
 
 -- Messages : tout le monde peut en ENVOYER, seul l'admin peut les lire
 create policy "envoi public" on public.messages
-  for insert to anon, authenticated with check (true);
+  for insert to anon, authenticated
+  with check (lu = false);
 
 -- Écriture (création, modification, suppression, et lecture complète) : admin seulement
 create policy "ecriture admin" on public.profil for all to authenticated

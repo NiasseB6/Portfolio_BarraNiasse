@@ -9,15 +9,28 @@ type Theme = 'dark' | 'light';
 const ThemeContext = createContext<{
   theme: Theme;
   toggle: () => void;
-}>({ theme: 'dark', toggle: () => {} });
+  enabled: boolean;
+}>({ theme: 'dark', toggle: () => {}, enabled: true });
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+export function ThemeProvider({
+  children,
+  darkModeEnabled = true,
+}: {
+  children: React.ReactNode;
+  darkModeEnabled?: boolean;
+}) {
+  const [theme, setTheme] = useState<Theme>(
+    darkModeEnabled ? 'dark' : 'light',
+  );
 
   useEffect(() => {
+    if (!darkModeEnabled) {
+      setTheme('light');
+      return;
+    }
     const stored = window.localStorage.getItem('theme');
     if (stored === 'light') setTheme('light');
-  }, []);
+  }, [darkModeEnabled]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('light', theme === 'light');
@@ -31,7 +44,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider
-      value={{ theme, toggle: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')) }}
+      value={{
+        theme,
+        enabled: darkModeEnabled,
+        toggle: () =>
+          darkModeEnabled &&
+          setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
+      }}
     >
       {children}
     </ThemeContext.Provider>
@@ -39,9 +58,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function ThemeSwitch() {
-  const { theme, toggle } = useContext(ThemeContext);
+  const { theme, toggle, enabled } = useContext(ThemeContext);
   const t = useTranslations('theme');
   const isDark = theme === 'dark';
+
+  if (!enabled) return null;
 
   return (
     <button

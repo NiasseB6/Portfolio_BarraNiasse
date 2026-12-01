@@ -1,27 +1,43 @@
 'use server';
 
-import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { loginSchema, type LoginFormValues } from './schema';
 
-export type LoginActionResult = {
-  error?: string;
-};
+export type LoginActionResult =
+  | { success: true }
+  | { success: false; error: string };
 
 const invalidCredentialsMessage = 'Identifiants incorrects';
 const unavailableMessage =
   'La connexion est momentanément indisponible. Réessayez.';
 
+function logAuthFailure(stage: string, error: unknown) {
+  const details =
+    error instanceof Error
+      ? { name: error.name, message: error.message }
+      : typeof error === 'object' && error !== null
+        ? {
+            code: 'code' in error ? error.code : undefined,
+            message: 'message' in error ? error.message : undefined,
+          }
+        : { type: typeof error };
+
+  console.error(`Admin login failed during ${stage}.`, details);
+}
+
 async function rejectLogin(
   supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
 ): Promise<LoginActionResult> {
   try {
-    await supabase.auth.signOut();
-  } catch {
-    return { error: invalidCredentialsMessage };
+    const { error } = await supabase.auth.signOut({ scope: 'local' });
+    if (error) {
+      logAuthFailure('local session cleanup', error);
+    }
+  } catch (error) {
+    logAuthFailure('local session cleanup', error);
   }
 
-  return { error: invalidCredentialsMessage };
+  return { success: false, error: invalidCredentialsMessage };
 }
 
 export async function loginAction(
@@ -30,18 +46,25 @@ export async function loginAction(
   const parsedValues = loginSchema.safeParse(values);
 
   if (!parsedValues.success) {
-    return { error: invalidCredentialsMessage };
+    return { success: false, error: invalidCredentialsMessage };
   }
 
-  const supabase = await createSupabaseServerClient();
+  let supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
+  try {
+    supabase = await createSupabaseServerClient();
+  } catch (error) {
+    logAuthFailure('client initialization', error);
+    return { success: false, error: unavailableMessage };
+  }
 
   let signInError: Error | null;
   try {
     ({ error: signInError } = await supabase.auth.signInWithPassword(
       parsedValues.data,
     ));
-  } catch {
-    return { error: unavailableMessage };
+  } catch (error) {
+    logAuthFailure('password sign-in request', error);
+    return { success: false, error: unavailableMessage };
   }
 
   if (signInError) {
@@ -52,19 +75,21 @@ export async function loginAction(
   let adminError: Error | null;
   try {
     ({ data: isAdmin, error: adminError } = await supabase.rpc('is_admin'));
-  } catch {
+  } catch (error) {
+    logAuthFailure('admin authorization check', error);
     await rejectLogin(supabase);
-    return { error: unavailableMessage };
+    return { success: false, error: unavailableMessage };
   }
 
   if (adminError) {
+    logAuthFailure('admin authorization check', adminError);
     await rejectLogin(supabase);
-    return { error: unavailableMessage };
+    return { success: false, error: unavailableMessage };
   }
 
   if (!isAdmin) {
     return rejectLogin(supabase);
   }
 
-  redirect('/admin');
+  return { success: true };
 }

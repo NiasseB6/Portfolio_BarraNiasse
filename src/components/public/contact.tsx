@@ -1,42 +1,69 @@
-import { Mail, MapPin, Phone, Linkedin, MessageCircle } from 'lucide-react';
+import {
+  ExternalLink,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  type LucideIcon,
+} from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { profile } from '@/data/profile';
 import { Reveal } from '@/components/public/motion';
 import ContactForm from '@/components/public/contact-form';
+import type { ProfilContent } from '@/lib/content';
+import type { Database } from '@/types/database';
 
-export default async function Contact() {
+type SocialLink = Database['public']['Tables']['liens_sociaux']['Row'];
+
+export default async function Contact({
+  profil,
+  liensSociaux,
+}: {
+  profil: ProfilContent;
+  liensSociaux: SocialLink[];
+}) {
   const t = await getTranslations('contact');
-  const items = [
+  const items: {
+    icon: LucideIcon;
+    label: string;
+    value: string;
+    href?: string;
+  }[] = [
     {
       icon: Mail,
-      label: 'Email',
-      value: profile.email,
-      href: `mailto:${profile.email}`,
+      label: t('emailLabel'),
+      value: profil.email,
+      href: `mailto:${profil.email}`,
     },
-    {
-      icon: Phone,
-      label: 'Téléphone',
-      value: profile.phone,
-      href: `tel:${profile.phone.replace(/\s/g, '')}`,
-    },
-    {
-      icon: MapPin,
-      label: 'Localisation',
-      value: profile.location,
-      href: undefined,
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      value: profile.linkedin,
-      href: profile.linkedin,
-    },
-    {
-      icon: MessageCircle,
-      label: t('whatsappLabel'),
-      value: profile.whatsapp,
-      href: 'https://wa.me/221772653558',
-    },
+    ...(profil.whatsapp
+      ? [
+          {
+            icon: Phone,
+            label: t('whatsappLabel'),
+            value: profil.whatsapp,
+            href: `https://wa.me/${profil.whatsapp.replace(/\D/g, '')}`,
+          },
+        ]
+      : []),
+    ...(profil.localisation
+      ? [
+          {
+            icon: MapPin,
+            label: t('locationLabel'),
+            value: profil.localisation,
+          },
+        ]
+      : []),
+    ...liensSociaux.map((link) => ({
+      icon: link.reseau.toLowerCase().includes('linkedin')
+        ? Linkedin
+        : link.reseau.toLowerCase().includes('whatsapp')
+          ? MessageCircle
+          : ExternalLink,
+      label: link.reseau,
+      value: link.url,
+      href: link.url,
+    })),
   ];
 
   return (
@@ -45,18 +72,18 @@ export default async function Contact() {
         <Reveal>
           <p className="eyebrow">Contact</p>
           <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Travaillons <span className="text-ember-500">ensemble</span>
+            {t('headingLead')}{' '}
+            <span className="text-ember-500">{t('headingHighlight')}</span>
           </h2>
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <Reveal>
             <p className="leading-relaxed text-muted-foreground">
-              [Un court paragraphe d’accroche : pourquoi me contacter, quels
-              types d’opportunités vous recherchez, vos disponibilités.]
+              {profil.accroche}
             </p>
             <ul className="mt-8 space-y-3">
-              {items.map((item) => {
+              {items.map((item, index) => {
                 const Icon = item.icon;
                 const content = (
                   <>
@@ -74,7 +101,7 @@ export default async function Contact() {
                   </>
                 );
                 return (
-                  <li key={item.label}>
+                  <li key={`${item.label}-${index}`}>
                     {item.href ? (
                       <a
                         href={item.href}
@@ -98,10 +125,10 @@ export default async function Contact() {
           <Reveal>
             <div className="card-surface p-6 sm:p-8">
               <h3 className="font-heading text-xl font-semibold">
-                Envoyez-moi un message
+                {t('formHeading')}
               </h3>
               <p className="mt-1.5 text-sm text-muted-foreground">
-                Réponse sous quelques jours ouvrés.
+                {t('responseTime')}
               </p>
               <div className="mt-6">
                 <ContactForm />

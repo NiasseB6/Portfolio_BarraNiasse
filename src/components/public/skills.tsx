@@ -12,8 +12,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { skills } from '@/data/skills';
 import { Reveal } from '@/components/public/motion';
+import type { CompetenceContent } from '@/lib/content';
 
 const iconMap: Record<string, LucideIcon> = {
   Megaphone,
@@ -25,17 +25,11 @@ const iconMap: Record<string, LucideIcon> = {
   Wrench,
 };
 
-const skillTranslationKeys: Record<string, string> = {
-  'com-digitale': 'digitalCommunication',
-  'community-management': 'communityManagement',
-  'creation-contenu': 'contentCreation',
-  'design-graphique': 'graphicDesign',
-  'marketing-digital': 'digitalMarketing',
-  'gestion-projets': 'digitalProjectManagement',
-  outils: 'toolsAndSoftware',
-};
-
-export default function Skills() {
+export default function Skills({
+  competences,
+}: {
+  competences: CompetenceContent[];
+}) {
   const t = useTranslations('skills');
 
   return (
@@ -52,16 +46,15 @@ export default function Skills() {
         </Reveal>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((skill, index) => {
-            const Icon = iconMap[skill.icon] ?? Palette;
-            const translationKey = skillTranslationKeys[skill.id];
-            if (!translationKey) {
-              throw new Error(`Missing skills translation for "${skill.id}".`);
-            }
+          {competences.map((competence, index) => {
+            const Icon = iconMap[competence.icone ?? ''] ?? Palette;
+            const tools = Array.isArray(competence.outils)
+              ? competence.outils.map((tool) => tool.trim()).filter(Boolean)
+              : [];
 
             return (
               <motion.article
-                key={skill.id}
+                key={competence.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -73,15 +66,32 @@ export default function Skills() {
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="rounded-full border border-edge px-2.5 py-1 text-[11px] uppercase tracking-wider text-muted-foreground">
-                    {t(`items.${translationKey}.category`)}
+                    {competence.categorie}
                   </span>
                 </div>
                 <h3 className="mt-5 font-heading text-lg font-semibold">
-                  {t(`items.${translationKey}.name`)}
+                  {competence.nom}
                 </h3>
-                {skill.description && (
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {t(`items.${translationKey}.description`)}
+                {tools.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Outils
+                    </p>
+                    <ul className="flex flex-wrap gap-2">
+                      {tools.map((tool, toolIndex) => (
+                        <li
+                          key={`${tool}-${toolIndex}`}
+                          className="rounded-full border border-brand-500/30 bg-brand-500/10 px-2.5 py-1 text-xs text-foreground"
+                        >
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {competence.niveau !== null && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Niveau : {competence.niveau} %
                   </p>
                 )}
               </motion.article>

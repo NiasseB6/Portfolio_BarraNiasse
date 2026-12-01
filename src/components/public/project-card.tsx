@@ -10,13 +10,11 @@ const ProjectCard = forwardRef<
   HTMLButtonElement,
   {
     project: Project;
-    translationKey: string;
     categoryLabel: string;
     onOpen: (project: Project) => void;
   }
->(function ProjectCard({ project, translationKey, categoryLabel, onOpen }, ref) {
+>(function ProjectCard({ project, categoryLabel, onOpen }, ref) {
   const t = useTranslations('projects');
-  const title = t(`items.${translationKey}.title`);
 
   return (
     <motion.button
@@ -36,16 +34,18 @@ const ProjectCard = forwardRef<
       }}
       onClick={() => onOpen(project)}
       className="card-surface card-hover group flex h-full flex-col overflow-hidden text-left transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-night"
-      aria-label={t('openProject', { title })}
+      aria-label={t('openProject', { title: project.title })}
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={project.gallery[0]?.src}
-          alt={t(`items.${translationKey}.coverAlt`)}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        />
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface">
+        {project.gallery[0] && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.gallery[0].src}
+            alt={project.gallery[0].alt}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
         <span className="absolute left-4 top-4 rounded-full border border-edge bg-night/80 px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground backdrop-blur">
           {categoryLabel}
@@ -58,16 +58,16 @@ const ProjectCard = forwardRef<
       <div className="flex w-full flex-1 flex-col p-5">
         <div className="flex min-h-[3.125rem] items-baseline justify-between gap-3">
           <h3 className="font-heading text-lg font-semibold leading-snug">
-            {title}
+            {project.title}
           </h3>
           {project.period && (
             <span className="shrink-0 text-xs text-muted-foreground">
-              {t(`items.${translationKey}.period`)}
+              {project.period}
             </span>
           )}
         </div>
         <p className="mt-2 min-h-[2.875rem] line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-          {t(`items.${translationKey}.shortDescription`)}
+          {project.shortDescription}
         </p>
       </div>
     </motion.button>

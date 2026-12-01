@@ -1,4 +1,7 @@
 import { NextResponse } from 'next/server';
+import { getTranslations } from 'next-intl/server';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { contactSchema } from '@/lib/contact-schema';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -10,56 +13,97 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 200, headers: corsHeaders });
 }
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export async function POST(request: Request) {
-  let body: unknown;
+  const t = await getTranslations('contact');
+  const contentLength = request.headers.get('content-length');
+  if (contentLength && Number(contentLength) > 64 * 1024) {
+    return NextResponse.json(
+      { message: t('requestTooLarge') },
+      { status: 413, headers: corsHeaders },
+    );
+  }
+
+  let input: unknown;
   try {
-    body = await request.json();
+    if (!request.body) {
+      throw new Error('Missing request body');
+    }
+
+    const reader = request.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let receivedBytes = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      receivedBytes += value.byteLength;
+      if (receivedBytes > 64 * 1024) {
+        await reader.cancel();
+        return NextResponse.json(
+          { message: t('requestTooLarge') },
+          { status: 413, headers: corsHeaders },
+        );
+      }
+      chunks.push(value);
+    }
+
+    const body = new Uint8Array(receivedBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    input = JSON.parse(new TextDecoder().decode(body));
   } catch {
     return NextResponse.json(
-      { message: 'Requête invalide.' },
+      { message: t('invalidRequest') },
       { status: 400, headers: corsHeaders }
     );
   }
 
-  const { name, email, subject, message } = (body ?? {}) as Record<
-    string,
-    unknown
-  >;
-
-  if (
-    typeof name !== 'string' ||
-    name.trim().length < 2 ||
-    typeof email !== 'string' ||
-    !emailPattern.test(email) ||
-    typeof subject !== 'string' ||
-    subject.trim().length < 3 ||
-    typeof message !== 'string' ||
-    message.trim().length < 20 ||
-    message.length > 2000
-  ) {
+  const parsed = contactSchema.safeParse(input);
+  if (!parsed.success) {
     return NextResponse.json(
-      { message: 'Merci de vérifier les champs du formulaire.' },
+      { message: t('invalidFields') },
       { status: 400, headers: corsHeaders }
     );
   }
 
-  // Service d'envoi non configuré : le message est validé mais pas transmis.
-  // Pour activer l'envoi réel, connectez Resend ici (variable RESEND_API_KEY)
-  // via resend.emails.send({ from, to: [adresse du portfolio], ... }).
-  if (!process.env.RESEND_API_KEY) {
+  let supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>;
+  try {
+    supabase = await createSupabaseServerClient();
+  } catch (error) {
+    console.error('Contact submission could not connect to Supabase.', error);
     return NextResponse.json(
       {
         message:
-          'Le service d’envoi n’est pas encore connecté : votre message n’a pas été transmis. Merci de me contacter directement par email.',
+          t('serviceUnavailable'),
       },
-      { status: 503, headers: corsHeaders }
+      { status: 503, headers: corsHeaders },
+    );
+  }
+
+  const { error } = await supabase.from('messages').insert({
+    nom: parsed.data.name,
+    email: parsed.data.email,
+    sujet: parsed.data.subject,
+    message: parsed.data.message,
+  });
+
+  if (error) {
+    console.error('Contact message could not be saved.', error);
+    return NextResponse.json(
+      {
+        message:
+          t('saveFailed'),
+      },
+      { status: 500, headers: corsHeaders },
     );
   }
 
   return NextResponse.json(
-    { message: 'Votre message a bien été envoyé. Merci !' },
-    { status: 200, headers: corsHeaders }
+    { message: t('successMessage') },
+    { status: 201, headers: corsHeaders },
   );
 }

@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { profile } from '@/data/profile';
 import { Reveal } from '@/components/public/motion';
+import type { ProfilContent } from '@/lib/content';
 
-export default async function About() {
+export default async function About({ profil }: { profil: ProfilContent }) {
   const t = await getTranslations('about');
 
   return (
@@ -30,7 +30,7 @@ export default async function About() {
                   className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-ember-500/20 blur-3xl"
                 />
                 <Image
-                  src="/profile.png"
+                  src={profil.photo_url ?? '/profile.png'}
                   alt={t('profilePhotoAlt')}
                   fill
                   unoptimized
@@ -47,20 +47,17 @@ export default async function About() {
           </Reveal>
 
           <Reveal className="space-y-6">
-            <p className="leading-relaxed text-muted-foreground">
-              {t('introFirst')}
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              {t('introSecond')}
+            <p className="whitespace-pre-line leading-relaxed text-muted-foreground">
+              {profil.a_propos}
             </p>
 
-            {profile.about.interests && profile.about.interests.length > 0 && (
+            {profil.centres_interet.length > 0 && (
               <div>
                 <h3 className="font-heading text-lg font-semibold">
                   {t('interestsTitle')}
                 </h3>
                 <ul className="mt-3 space-y-2.5">
-                  {profile.about.interests.map((interest, index) => (
+                  {profil.centres_interet.map((interest, index) => (
                     <li key={index} className="flex items-start gap-2.5 text-muted-foreground">
                       <CheckCircle2
                         className="mt-0.5 h-4 w-4 shrink-0 text-ember-700 dark:text-ember-400"

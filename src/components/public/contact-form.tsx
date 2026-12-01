@@ -1,40 +1,44 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Loader2, Send } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { createContactSchema } from '@/lib/contact-schema';
 
-const contactSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, 'Veuillez saisir votre nom (2 caractères minimum).'),
-  email: z.string().trim().email('Veuillez saisir une adresse email valide.'),
-  subject: z
-    .string()
-    .trim()
-    .min(3, 'Veuillez préciser un sujet (3 caractères minimum).'),
-  message: z
-    .string()
-    .trim()
-    .min(20, 'Votre message est trop court (20 caractères minimum).')
-    .max(2000, 'Votre message ne peut pas dépasser 2000 caractères.'),
-  honeypot: z.string().max(0).optional(),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+type ContactFormValues = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  honeypot?: string;
+};
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
 export default function ContactForm() {
+  const t = useTranslations('contact');
   const [status, setStatus] = useState<Status>('idle');
   const [serverMessage, setServerMessage] = useState<string | null>(null);
+  const validationSchema = useMemo(
+    () =>
+      createContactSchema({
+        nameMin: t('validation.nameMin'),
+        nameMax: t('validation.nameMax'),
+        emailInvalid: t('validation.emailInvalid'),
+        emailMax: t('validation.emailMax'),
+        subjectMin: t('validation.subjectMin'),
+        subjectMax: t('validation.subjectMax'),
+        messageMin: t('validation.messageMin'),
+        messageMax: t('validation.messageMax'),
+      }),
+    [t],
+  );
 
   const {
     register,
@@ -42,7 +46,7 @@ export default function ContactForm() {
     reset,
     formState: { errors },
   } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
+    resolver: zodResolver(validationSchema),
     defaultValues: { name: '', email: '', subject: '', message: '', honeypot: '' },
   });
 
@@ -59,6 +63,7 @@ export default function ContactForm() {
           email: values.email,
           subject: values.subject,
           message: values.message,
+          honeypot: values.honeypot,
         }),
       });
       const data = (await response.json().catch(() => null)) as {
@@ -69,20 +74,18 @@ export default function ContactForm() {
         setStatus('error');
         setServerMessage(
           data?.message ??
-            'L’envoi a échoué. Vous pouvez me joindre directement par email.'
+            t('sendFailed')
         );
         return;
       }
       setStatus('success');
       setServerMessage(
-        data?.message ?? 'Votre message a bien été envoyé. Merci !'
+        data?.message ?? t('successMessage')
       );
       reset();
     } catch {
       setStatus('error');
-      setServerMessage(
-        'Une erreur réseau est survenue. Merci de réessayer dans un instant.'
-      );
+      setServerMessage(t('networkError'));
     }
   };
 
@@ -93,11 +96,12 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="contact-name">Nom</Label>
+          <Label htmlFor="contact-name">{t('nameLabel')}</Label>
           <Input
             id="contact-name"
             autoComplete="name"
-            placeholder="Votre nom"
+            maxLength={100}
+            placeholder={t('namePlaceholder')}
             className={fieldClass}
             aria-invalid={Boolean(errors.name)}
             {...register('name')}
@@ -109,12 +113,13 @@ export default function ContactForm() {
           )}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="contact-email">Email</Label>
+          <Label htmlFor="contact-email">{t('emailLabel')}</Label>
           <Input
             id="contact-email"
             type="email"
             autoComplete="email"
-            placeholder="vous@exemple.com"
+            maxLength={150}
+            placeholder={t('emailPlaceholder')}
             className={fieldClass}
             aria-invalid={Boolean(errors.email)}
             {...register('email')}
@@ -128,10 +133,11 @@ export default function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-subject">Sujet</Label>
+        <Label htmlFor="contact-subject">{t('subjectLabel')}</Label>
         <Input
           id="contact-subject"
-          placeholder="Objet de votre message"
+          placeholder={t('subjectPlaceholder')}
+          maxLength={150}
           className={fieldClass}
           aria-invalid={Boolean(errors.subject)}
           {...register('subject')}
@@ -144,15 +150,20 @@ export default function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-message">Message</Label>
+        <Label htmlFor="contact-message">{t('messageLabel')}</Label>
         <Textarea
           id="contact-message"
           rows={6}
-          placeholder="Votre message…"
+          maxLength={2000}
+          aria-describedby="contact-message-limit"
+          placeholder={t('messagePlaceholder')}
           className={`${fieldClass} resize-y`}
           aria-invalid={Boolean(errors.message)}
           {...register('message')}
         />
+        <p id="contact-message-limit" className="text-xs text-muted-foreground">
+          {t('characterLimit')}
+        </p>
         {errors.message && (
           <p className="text-sm text-red-400" role="alert">
             {errors.message.message}
@@ -179,12 +190,12 @@ export default function ContactForm() {
           {status === 'sending' ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-              Envoi en cours…
+              {t('sendingMessage')}
             </>
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden />
-              Envoyer le message
+              {t('sendMessage')}
             </>
           )}
         </Button>

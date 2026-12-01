@@ -3,10 +3,16 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
-import { experiences } from '@/data/experiences';
+import { useTranslations } from 'next-intl';
 import { Reveal } from '@/components/public/motion';
+import type { Experience } from '@/types/content';
 
-export default function Experience() {
+export default function Experience({
+  experiences,
+}: {
+  experiences: Experience[];
+}) {
+  const t = useTranslations('experience');
   const timelineRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -18,9 +24,10 @@ export default function Experience() {
     <section id="experiences" className="section-pad relative bg-surface/30">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Expériences</p>
+          <p className="eyebrow">{t('eyebrow')}</p>
           <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Parcours <span className="text-ember-500">professionnel</span>
+            {t('headingLead')}{' '}
+            <span className="text-ember-500">{t('headingHighlight')}</span>
           </h2>
         </Reveal>
 

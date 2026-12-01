@@ -1,12 +1,4 @@
-export type ProjectCategory =
-  | 'Identité visuelle'
-  | 'Design graphique'
-  | 'Communication digitale'
-  | 'Social Media'
-  | 'Branding'
-  | 'UX/UI Design'
-  | 'Web Design'
-  | 'Projets personnels';
+export type ProjectCategory = string;
 
 export interface ProjectImage {
   src: string;

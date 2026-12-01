@@ -26,9 +26,9 @@
 
 /* Thème clair */
 .light {
-  --night: 0 0% 98%; /* fond principal clair */
-  --surface: 220 25% 95%; /* cartes */
-  --background: 0 0% 98%;
+  --night: 220 18% 94%; /* fond principal clair */
+  --surface: 220 24% 91%; /* cartes */
+  --background: 220 18% 94%;
   --foreground: 226 27% 8%; /* texte principal sombre */
   --muted-foreground: 220 10% 32%;
   --muted-ink: 220 10% 42%;

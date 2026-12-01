@@ -3,15 +3,14 @@
 import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { projects, projectCategories } from '@/data/projects';
-import type { Project, ProjectCategory } from '@/types/content';
+import type { Project } from '@/types/content';
 import ProjectCard from '@/components/public/project-card';
 import ProjectModal from '@/components/public/project-modal';
 import { Reveal } from '@/components/public/motion';
 
-type Filter = 'Tous' | ProjectCategory;
+type Filter = 'Tous' | string;
 
-const categoryTranslationKeys: Record<ProjectCategory, string> = {
+const categoryTranslationKeys: Record<string, string> = {
   'Identité visuelle': 'visualIdentity',
   'Design graphique': 'graphicDesign',
   'Communication digitale': 'digitalCommunication',
@@ -22,33 +21,24 @@ const categoryTranslationKeys: Record<ProjectCategory, string> = {
   'Projets personnels': 'personalProjects',
 };
 
-const projectTranslationKeys: Record<string, string> = {
-  'exemple-un': 'digitalCommunicationExample',
-  'exemple-ina': 'inaProjectExample',
-  'exemple-deux': 'graphicIdentityExample',
-  'exemple-trois': 'socialMediaCampaignExample',
-  'realisation-audiovisuelle': 'audiovisualExample',
-};
-
-function getProjectTranslationKey(project: Project) {
-  const translationKey = projectTranslationKeys[project.slug];
-  if (!translationKey) {
-    throw new Error(`Missing translation for project "${project.slug}".`);
-  }
-  return translationKey;
-}
-
-export default function Projects() {
+export default function Projects({ projects }: { projects: Project[] }) {
   const t = useTranslations('projects');
   const [filter, setFilter] = useState<Filter>('Tous');
   const [selected, setSelected] = useState<Project | null>(null);
+  const projectCategories = Array.from(
+    new Set(projects.map((project) => project.category)),
+  );
+  const categoryLabel = (category: string) => {
+    const translationKey = categoryTranslationKeys[category];
+    return translationKey ? t(`categories.${translationKey}`) : category;
+  };
 
   const filtered = useMemo(
     () =>
       filter === 'Tous'
         ? projects
         : projects.filter((project) => project.category === filter),
-    [filter]
+    [filter, projects]
   );
 
   const navigate = useCallback(
@@ -60,7 +50,7 @@ export default function Projects() {
       const next = list[(currentIndex + dir + list.length) % list.length];
       setSelected(next);
     },
-    [selected, filtered]
+    [selected, filtered, projects]
   );
 
   return (
@@ -84,8 +74,6 @@ export default function Projects() {
           >
             {(['Tous', ...projectCategories] as Filter[]).map((category) => {
               const isActive = filter === category;
-              const categoryKey =
-                category === 'Tous' ? 'all' : categoryTranslationKeys[category];
               return (
                 <button
                   key={category}
@@ -105,7 +93,9 @@ export default function Projects() {
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
-                  <span className="relative">{t(`categories.${categoryKey}`)}</span>
+                  <span className="relative">
+                    {category === 'Tous' ? t('categories.all') : categoryLabel(category)}
+                  </span>
                 </button>
               );
             })}
@@ -122,8 +112,7 @@ export default function Projects() {
               <ProjectCard
                 key={project.slug}
                 project={project}
-                translationKey={getProjectTranslationKey(project)}
-                categoryLabel={t(`categories.${categoryTranslationKeys[project.category]}`)}
+                categoryLabel={categoryLabel(project.category)}
                 onOpen={setSelected}
               />
             ))}
@@ -139,11 +128,8 @@ export default function Projects() {
 
       <ProjectModal
         project={selected}
-        translationKey={selected ? getProjectTranslationKey(selected) : null}
         categoryLabel={
-          selected
-            ? t(`categories.${categoryTranslationKeys[selected.category]}`)
-            : null
+          selected ? categoryLabel(selected.category) : null
         }
         onClose={() => setSelected(null)}
         onNavigate={navigate}

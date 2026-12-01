@@ -41,7 +41,41 @@
     "enableDarkMode": "Enable dark mode"
   },
   "contact": {
-    "whatsappLabel": "Message on WhatsApp"
+    "whatsappLabel": "Message on WhatsApp",
+    "emailLabel": "Email",
+    "locationLabel": "Location",
+    "headingLead": "Let's work",
+    "headingHighlight": "together",
+    "formHeading": "Send me a message",
+    "responseTime": "I usually respond within a few business days.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@example.com",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Subject of your message",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Your message…",
+    "characterLimit": "Maximum 2000 characters.",
+    "sendMessage": "Send message",
+    "sendingMessage": "Sending…",
+    "sendFailed": "Your message could not be sent. You can contact me directly by email.",
+    "successMessage": "Your message has been received. Thank you!",
+    "networkError": "A network error occurred. Please try again shortly.",
+    "requestTooLarge": "The request is too large.",
+    "invalidRequest": "Invalid request.",
+    "invalidFields": "Please check the form fields.",
+    "serviceUnavailable": "The contact service is temporarily unavailable. Please try again later.",
+    "saveFailed": "Your message could not be saved. Please try again shortly.",
+    "validation": {
+      "nameMin": "Enter your name (at least 2 characters).",
+      "nameMax": "Your name must be 100 characters or fewer.",
+      "emailInvalid": "Enter a valid email address.",
+      "emailMax": "Your email address must be 150 characters or fewer.",
+      "subjectMin": "Add a subject (at least 3 characters).",
+      "subjectMax": "The subject must be 150 characters or fewer.",
+      "messageMin": "Your message must be at least 20 characters.",
+      "messageMax": "Your message must be 2000 characters or fewer."
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -99,6 +133,16 @@
         "description": "[List your tools: Adobe Creative Suite, Figma, Canva, social media platforms, analytics tools…]"
       }
     }
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "headingLead": "Professional",
+    "headingHighlight": "experience"
+  },
+  "education": {
+    "eyebrow": "Education",
+    "headingLead": "Education and",
+    "headingHighlight": "certifications"
   },
   "projects": {
     "eyebrow": "Selected Work",

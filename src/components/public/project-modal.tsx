@@ -16,13 +16,11 @@ import type { Project } from '@/types/content';
 
 export default function ProjectModal({
   project,
-  translationKey,
   categoryLabel,
   onClose,
   onNavigate,
 }: {
   project: Project | null;
-  translationKey: string | null;
   categoryLabel: string | null;
   onClose: () => void;
   onNavigate: (direction: 1 | -1) => void;
@@ -38,13 +36,7 @@ export default function ProjectModal({
 
   const gallery = project?.gallery ?? [];
   const count = gallery.length;
-  const tItem = (key: string) => {
-    if (!translationKey) {
-      throw new Error('Project translation key is missing.');
-    }
-    return t(`items.${translationKey}.${key}`);
-  };
-  const title = translationKey ? tItem('title') : '';
+  const title = project?.title ?? '';
 
   const step = useCallback(
     (dir: 1 | -1) => {
@@ -58,28 +50,30 @@ export default function ProjectModal({
     <>
       <Dialog open={Boolean(project)} onOpenChange={(open) => !open && onClose()}>
         <DialogContent className="max-h-[90vh] overflow-y-auto border-edge bg-night p-0 sm:max-w-3xl sm:rounded-2xl">
-          {project && translationKey && categoryLabel && (
+          {project && categoryLabel && (
             <div>
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-2xl">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={gallery[index]?.src ?? ''}
-                      alt={tItem('coverAlt')}
-                      fill
-                      unoptimized
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 768px"
-                    />
-                  </motion.div>
-                </AnimatePresence>
+                {gallery[index] && (
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={gallery[index].src}
+                        alt={gallery[index].alt}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 768px"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                )}
 
                 {count > 1 && (
                   <>
@@ -115,14 +109,16 @@ export default function ProjectModal({
                   </>
                 )}
 
-                <button
-                  type="button"
-                  onClick={() => setLightbox(index)}
-                  aria-label={t('enlargeImage')}
-                  className="absolute right-3 top-3 rounded-full border border-edge bg-night/80 p-2 text-foreground backdrop-blur transition hover:bg-surface"
-                >
-                  <Maximize2 className="h-4 w-4" aria-hidden />
-                </button>
+                {count > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setLightbox(index)}
+                    aria-label={t('enlargeImage')}
+                    className="absolute right-3 top-3 rounded-full border border-edge bg-night/80 p-2 text-foreground backdrop-blur transition hover:bg-surface"
+                  >
+                    <Maximize2 className="h-4 w-4" aria-hidden />
+                  </button>
+                )}
               </div>
 
               <div className="p-6 sm:p-8">
@@ -131,7 +127,7 @@ export default function ProjectModal({
                     <span className="rounded-full border border-edge px-3 py-1 uppercase tracking-wider">
                       {categoryLabel}
                     </span>
-                    {project.period && <span>{tItem('period')}</span>}
+                    {project.period && <span>{project.period}</span>}
                   </div>
                   <DialogTitle className="mt-3 font-heading text-2xl font-semibold">
                     {title}
@@ -142,7 +138,7 @@ export default function ProjectModal({
                 </DialogHeader>
 
                 <p className="mt-4 leading-relaxed text-muted-foreground">
-                  {tItem('description')}
+                  {project.description}
                 </p>
 
                 {(project.role || (project.tools && project.tools.length > 0)) && (
@@ -153,7 +149,7 @@ export default function ProjectModal({
                           {t('roleLabel')}
                         </dt>
                         <dd className="mt-1.5 text-sm text-foreground">
-                          {tItem('role')}
+                          {project.role}
                         </dd>
                       </div>
                     )}
@@ -163,12 +159,12 @@ export default function ProjectModal({
                           {t('toolsLabel')}
                         </dt>
                         <dd className="mt-2 flex flex-wrap gap-1.5">
-                          {project.tools.map((_, toolIndex) => (
+                          {project.tools.map((tool) => (
                             <span
-                              key={toolIndex}
+                              key={tool}
                               className="rounded-full border border-edge bg-surface px-2.5 py-1 text-xs text-muted-foreground"
                             >
-                              {tItem(`tool${toolIndex + 1}`)}
+                              {tool}
                             </span>
                           ))}
                         </dd>
@@ -194,7 +190,7 @@ export default function ProjectModal({
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={image.src}
-                          alt={tItem('coverAlt')}
+                          alt={image.alt}
                           loading="lazy"
                           className="h-full w-full object-cover"
                         />
@@ -232,7 +228,7 @@ export default function ProjectModal({
       </Dialog>
 
       <AnimatePresence>
-        {lightbox !== null && project && translationKey && (
+        {lightbox !== null && project && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -256,7 +252,7 @@ export default function ProjectModal({
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               src={gallery[lightbox]?.src}
-              alt={tItem('coverAlt')}
+              alt={gallery[lightbox]?.alt ?? project.title}
               className="max-h-[85vh] max-w-full rounded-xl object-contain"
               onClick={(e) => e.stopPropagation()}
             />

@@ -36,6 +36,7 @@ type CompetenceRow = {
   categorie_en: string | null;
   niveau: number | null;
   icone: string | null;
+  outils: string[];
   ordre: number;
   created_at: string;
 };
@@ -85,6 +86,7 @@ type MessageRow = {
   id: string;
   nom: string;
   email: string;
+  sujet: string;
   message: string;
   lu: boolean;
   created_at: string;

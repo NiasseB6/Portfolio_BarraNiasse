@@ -15,7 +15,7 @@ export default function Home() {
     <ThemeProvider>
       <ScrollProgress />
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />

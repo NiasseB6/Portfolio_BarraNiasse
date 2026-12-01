@@ -3,6 +3,9 @@
     "switchLabel": "Passer le site en anglais",
     "switchTitle": "Passer le site en anglais"
   },
+  "accessibility": {
+    "skipToContent": "Aller au contenu"
+  },
   "nav": {
     "home": "Accueil",
     "about": "À propos",

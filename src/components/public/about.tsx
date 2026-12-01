@@ -63,7 +63,7 @@ export default async function About() {
                   {profile.about.interests.map((interest, index) => (
                     <li key={index} className="flex items-start gap-2.5 text-muted-foreground">
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-ember-400"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-ember-700 dark:text-ember-400"
                         aria-hidden
                       />
                       <span>{interest}</span>

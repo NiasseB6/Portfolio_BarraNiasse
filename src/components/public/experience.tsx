@@ -58,7 +58,7 @@ export default function Experience() {
                       <h3 className="font-heading text-lg font-semibold">
                         {experience.role}
                       </h3>
-                      <p className="mt-0.5 flex items-center gap-2 text-sm text-brand-300">
+                      <p className="mt-0.5 flex items-center gap-2 text-sm text-brand-500 dark:text-brand-300">
                         <Briefcase className="h-3.5 w-3.5" aria-hidden />
                         {experience.organization}
                       </p>

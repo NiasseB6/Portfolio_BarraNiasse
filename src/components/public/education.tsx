@@ -18,7 +18,7 @@ export default function Education() {
             <Reveal key={item.id}>
               <article className="card-surface card-hover h-full p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-edge bg-night/60 text-ember-400">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-edge bg-night/60 text-ember-700 dark:text-ember-400">
                     <GraduationCap className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="rounded-full border border-edge px-3 py-1 text-xs text-muted-foreground">
@@ -29,7 +29,7 @@ export default function Education() {
                   {item.name}
                 </h3>
                 {item.organization && (
-                  <p className="mt-0.5 text-sm text-brand-300">{item.organization}</p>
+                  <p className="mt-0.5 text-sm text-brand-500 dark:text-brand-300">{item.organization}</p>
                 )}
                 {item.description && (
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

@@ -2,7 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter, Poppins } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -59,18 +59,25 @@ export default async function RootLayout({
 }) {
   const locale = await getLocale();
   const messages = await getMessages();
+  const tAccessibility = await getTranslations('accessibility');
 
   return (
     <html lang={locale} className={`${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`,
+            __html: `(function(){try{var d=document.documentElement.classList;var l=localStorage.getItem('theme')==='light';d.toggle('light',l);d.toggle('dark',!l);}catch(e){}})();`,
           }}
         />
       </head>
       <body className="font-body">
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <a
+            href="#contenu"
+            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:border focus-visible:border-edge focus-visible:bg-surface focus-visible:px-4 focus-visible:py-3 focus-visible:text-foreground focus-visible:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+          >
+            {tAccessibility('skipToContent')}
+          </a>
           {children}
         </NextIntlClientProvider>
       </body>

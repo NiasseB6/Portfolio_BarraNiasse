@@ -208,7 +208,7 @@ export default function ProjectModal({
                     href={project.projectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-400 transition hover:text-ember-300"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-700 transition hover:text-ember-700 dark:text-ember-400 dark:hover:text-ember-300"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden />
                     {t('viewProject')}
@@ -219,7 +219,7 @@ export default function ProjectModal({
                     href={project.codeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-400 transition hover:text-ember-300"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-700 transition hover:text-ember-700 dark:text-ember-400 dark:hover:text-ember-300"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden />
                     {t('viewCode')}

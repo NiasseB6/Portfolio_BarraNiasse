@@ -6,7 +6,11 @@ export default async function NotFound() {
   const t = await getTranslations('notFound');
 
   return (
-    <main className="container-x flex min-h-screen items-center justify-center py-24">
+    <main
+      id="contenu"
+      tabIndex={-1}
+      className="container-x flex min-h-screen items-center justify-center py-24"
+    >
       <div className="card-surface w-full max-w-xl p-8 text-center sm:p-12">
         <p className="text-sm font-semibold tracking-[0.22em] text-muted-foreground">
           404

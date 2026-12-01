@@ -86,7 +86,11 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-ember-400;
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-ember-700;
+  }
+
+  .dark .eyebrow {
+    @apply text-ember-400;
   }
 
   .card-surface {

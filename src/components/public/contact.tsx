@@ -60,7 +60,7 @@ export default async function Contact() {
                 const Icon = item.icon;
                 const content = (
                   <>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-edge bg-night/60 text-brand-300">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-edge bg-night/60 text-brand-500 dark:text-brand-300">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <span className="min-w-0">

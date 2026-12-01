@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Mail, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,7 @@ import {
 
 export default function Hero() {
   const t = useTranslations('hero');
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
@@ -36,7 +37,11 @@ export default function Hero() {
       />
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-        <motion.div variants={staggerContainer} initial="hidden" animate="visible">
+        <motion.div
+          variants={staggerContainer}
+          initial={shouldReduceMotion ? false : 'hidden'}
+          animate={shouldReduceMotion ? undefined : 'visible'}
+        >
           <motion.p variants={fadeUp} className="eyebrow">
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
             {t('eyebrow')}
@@ -86,9 +91,13 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.7, delay: 0.25, ease: 'easeOut' }
+          }
           className="relative mx-auto hidden aspect-square w-full max-w-sm lg:block"
           aria-hidden
         >
@@ -148,13 +157,17 @@ export default function Hero() {
             <motion.div
               key={label}
               className={`absolute flex items-center justify-center rounded-2xl border border-edge bg-night/80 shadow-[0_16px_40px_-16px_rgb(44_77_157_/_0.6)] backdrop-blur ${className}`}
-              animate={{ ...float }}
-              transition={{
-                duration,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay,
-              }}
+              animate={shouldReduceMotion ? undefined : { ...float }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      duration,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay,
+                    }
+              }
             >
               <Icon className={iconClass} />
               <span className="sr-only">{label}</span>
@@ -162,10 +175,14 @@ export default function Hero() {
           ))}
 
           <motion.div
-            className="absolute bottom-28 left-8 h-2 w-2 rounded-full bg-ember-400 animate-pulse-soft"
+            className={`absolute bottom-28 left-8 h-2 w-2 rounded-full bg-ember-400 ${
+              shouldReduceMotion ? '' : 'animate-pulse-soft'
+            }`}
           />
           <motion.div
-            className="absolute right-24 top-8 h-1.5 w-1.5 rounded-full bg-brand-300 animate-pulse-soft"
+            className={`absolute right-24 top-8 h-1.5 w-1.5 rounded-full bg-brand-300 ${
+              shouldReduceMotion ? '' : 'animate-pulse-soft'
+            }`}
           />
         </motion.div>
       </div>
@@ -174,8 +191,12 @@ export default function Hero() {
         href="#apropos"
         aria-label={t('scrollToAboutLabel')}
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground sm:flex"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+        animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
+        transition={
+          shouldReduceMotion
+            ? undefined
+            : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+        }
       >
         <span className="text-xs uppercase tracking-[0.2em]">{t('scroll')}</span>
         <ArrowRight className="h-4 w-4 rotate-90" aria-hidden />

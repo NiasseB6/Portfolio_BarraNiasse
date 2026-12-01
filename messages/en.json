@@ -3,6 +3,9 @@
     "switchLabel": "Switch the site to French",
     "switchTitle": "Switch the site to French"
   },
+  "accessibility": {
+    "skipToContent": "Skip to content"
+  },
   "nav": {
     "home": "Home",
     "about": "About",

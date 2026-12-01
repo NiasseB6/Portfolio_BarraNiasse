@@ -69,7 +69,7 @@ export default function Skills() {
                 className="card-surface card-hover group p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-night/60 text-brand-300 transition-colors duration-300 group-hover:border-ember-500/50 group-hover:text-ember-400">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-edge bg-night/60 text-brand-500 transition-colors duration-300 dark:text-brand-300 group-hover:border-ember-500/50 group-hover:text-ember-700 dark:group-hover:text-ember-400">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="rounded-full border border-edge px-2.5 py-1 text-[11px] uppercase tracking-wider text-muted-foreground">

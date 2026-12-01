@@ -1,9 +1,11 @@
-import { Mail, MapPin, Phone, Linkedin } from 'lucide-react';
+import { Mail, MapPin, Phone, Linkedin, MessageCircle } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import { profile } from '@/data/profile';
 import { Reveal } from '@/components/public/motion';
 import ContactForm from '@/components/public/contact-form';
 
-export default function Contact() {
+export default async function Contact() {
+  const t = await getTranslations('contact');
   const items = [
     {
       icon: Mail,
@@ -28,6 +30,12 @@ export default function Contact() {
       label: 'LinkedIn',
       value: profile.linkedin,
       href: profile.linkedin,
+    },
+    {
+      icon: MessageCircle,
+      label: t('whatsappLabel'),
+      value: profile.whatsapp,
+      href: 'https://wa.me/221772653558',
     },
   ];
 

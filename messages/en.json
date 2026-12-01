@@ -17,6 +17,7 @@
   "header": {
     "backToTopLabel": "Back to top of page",
     "downloadCv": "Download CV",
+    "downloadCvLabel": "Download my CV as a PDF",
     "openMenuLabel": "Open menu",
     "closeMenuLabel": "Close menu"
   },
@@ -35,6 +36,14 @@
   "theme": {
     "enableLightMode": "Enable light mode",
     "enableDarkMode": "Enable dark mode"
+  },
+  "contact": {
+    "whatsappLabel": "Message on WhatsApp"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page doesn’t exist or is no longer available.",
+    "backHome": "Back to home"
   },
   "about": {
     "eyebrow": "About",

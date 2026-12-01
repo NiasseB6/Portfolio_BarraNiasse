@@ -17,6 +17,7 @@
   "header": {
     "backToTopLabel": "Retour en haut de page",
     "downloadCv": "Télécharger le CV",
+    "downloadCvLabel": "Télécharger mon CV au format PDF",
     "openMenuLabel": "Ouvrir le menu",
     "closeMenuLabel": "Fermer le menu"
   },
@@ -35,6 +36,14 @@
   "theme": {
     "enableLightMode": "Activer le mode clair",
     "enableDarkMode": "Activer le mode sombre"
+  },
+  "contact": {
+    "whatsappLabel": "Écrire sur WhatsApp"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Cette page n’existe pas ou n’est plus disponible.",
+    "backHome": "Retour à l'accueil"
   },
   "about": {
     "eyebrow": "À propos",

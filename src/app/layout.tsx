@@ -17,16 +17,16 @@ const poppins = Poppins({
   display: 'swap',
 });
 
-const siteUrl = 'https://votre-portfolio.example.com';
+const siteUrl = process.env.SITE_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Portfolio — Communication digitale & marketing',
-    template: '%s — Portfolio',
+    default: 'Barra Niasse — Référent Digital | Product Designer',
+    template: '%s — Barra Niasse',
   },
   description:
-    'Portfolio professionnel : communication digitale, community management, création de contenu, design graphique et gestion de projets digitaux.',
+    'Portfolio de Barra Niasse, référent digital et product designer : communication digitale, marketing et création visuelle.',
   keywords: [
     'portfolio',
     'communication digitale',
@@ -38,16 +38,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: siteUrl,
-    siteName: 'Portfolio',
-    title: 'Portfolio — Communication digitale & marketing',
+    siteName: 'Barra Niasse',
+    title: 'Barra Niasse — Référent Digital | Product Designer',
     description:
-      'Portfolio professionnel : communication digitale, community management, création de contenu et design graphique.',
+      'Portfolio de Barra Niasse, référent digital et product designer : communication digitale, marketing et création visuelle.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Portfolio — Communication digitale & marketing',
+    title: 'Barra Niasse — Référent Digital | Product Designer',
     description:
-      'Portfolio professionnel : communication digitale, community management, création de contenu et design graphique.',
+      'Portfolio de Barra Niasse, référent digital et product designer : communication digitale, marketing et création visuelle.',
   },
   robots: { index: true, follow: true },
 };

@@ -6,7 +6,7 @@ import type { Profile } from '@/types/content';
  * à compléter est clairement marqué.
  */
 export const profile: Profile = {
-  fullName: '[Barrfa Niasse]',
+  fullName: 'Barra Niasse',
   initials: 'BN',
   title: 'Référent Digital | Product Designer',
   tagline:
@@ -21,8 +21,10 @@ export const profile: Profile = {
   location: 'Sénégal',
   email: 'barraniasse6@outlook.com',
   phone: '+221 772653558',
-  linkedin: 'www.linkedin.com/in/barra-niasse-a01192331',
+  whatsapp: '+221772653558',
+  linkedin: 'https://www.linkedin.com/in/barra-niasse-a01192331',
   socials: [
-    { label: 'LinkedIn', url: '[https://www.linkedin.com/in/votre-profil]' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/barra-niasse-a01192331' },
+    { label: 'GitHub', url: 'https://github.com/NiasseB6' },
   ],
 };

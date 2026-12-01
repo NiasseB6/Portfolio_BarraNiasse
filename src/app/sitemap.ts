@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = 'https://votre-portfolio.example.com';
+  const siteUrl = process.env.SITE_URL || 'http://localhost:3000';
   return [
     {
       url: siteUrl,

@@ -134,7 +134,12 @@ export default function Header() {
             size="sm"
             className="hidden border-edge bg-transparent text-foreground hover:bg-surface hover:text-foreground sm:inline-flex"
           >
-            <a href="#contact" className="gap-2">
+            <a
+              href="/cv-barra-niasse.pdf"
+              download
+              aria-label={tHeader('downloadCvLabel')}
+              className="gap-2"
+            >
               <Download className="h-4 w-4" aria-hidden />
               {tHeader('downloadCv')}
             </a>
@@ -188,7 +193,9 @@ export default function Header() {
                 </motion.a>
               ))}
               <a
-                href="#contact"
+                href="/cv-barra-niasse.pdf"
+                download
+                aria-label={tHeader('downloadCvLabel')}
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center gap-2 rounded-xl border border-edge px-4 py-3 text-base text-foreground"
               >

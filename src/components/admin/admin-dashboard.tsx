@@ -81,6 +81,18 @@ const moduleConfigs: Record<ContentTable, ModuleConfig> = {
       { name: 'centres_interet_fr', label: 'Centres d’intérêt (français)', kind: 'lines' },
       { name: 'centres_interet_en', label: 'Centres d’intérêt (anglais)', kind: 'lines' },
       { name: 'localisation', label: 'Localisation', kind: 'text', maxLength: 100 },
+      {
+        name: 'statut_disponibilite',
+        label: 'Statut',
+        kind: 'select',
+        options: [
+          { value: '', label: 'Aucun badge' },
+          { value: 'en_poste', label: 'En poste' },
+          { value: 'en_stage', label: 'En stage' },
+          { value: 'disponible', label: 'Disponible' },
+          { value: 'freelance', label: 'Disponible en freelance' },
+        ],
+      },
       { name: 'email', label: 'Adresse e-mail', kind: 'email', required: true },
       { name: 'whatsapp', label: 'WhatsApp', kind: 'tel', maxLength: 20 },
       { name: 'photo_url', label: 'Photo de profil', kind: 'url', uploadKind: 'image' },

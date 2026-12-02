@@ -14,6 +14,13 @@ import {
   PhotoshopIcon,
 } from '@/components/public/tool-icons';
 
+const availabilityLabelKeys = {
+  en_poste: 'availabilityEmployed',
+  en_stage: 'availabilityInterning',
+  disponible: 'availabilityAvailable',
+  freelance: 'availabilityFreelance',
+} as const;
+
 export default function Hero({ profil }: { profil: ProfilContent }) {
   const t = useTranslations('hero');
   const shouldReduceMotion = useReducedMotion();
@@ -57,6 +64,19 @@ export default function Hero({ profil }: { profil: ProfilContent }) {
               {profil.titre}
             </span>
           </motion.h1>
+
+          {profil.statut_disponibilite && (
+            <motion.p
+              variants={fadeUp}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1.5 text-sm text-foreground"
+            >
+              <span
+                aria-hidden
+                className="h-2 w-2 rounded-full bg-ember-500"
+              />
+              {t(availabilityLabelKeys[profil.statut_disponibilite])}
+            </motion.p>
+          )}
 
           <motion.p
             variants={fadeUp}

@@ -74,6 +74,7 @@ export async function getProfil(locale: Locale): Promise<ProfilContent> {
 
   return {
     ...profil,
+    statut_disponibilite: profil.statut_disponibilite,
     titre: localizedText(profil.titre_fr, profil.titre_en, locale),
     accroche: localizedText(profil.accroche_fr, profil.accroche_en, locale),
     a_propos: localizedText(profil.a_propos_fr, profil.a_propos_en, locale),

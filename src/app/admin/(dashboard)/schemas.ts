@@ -44,6 +44,11 @@ export const profileSchema = z.object({
   centres_interet_fr: lineList,
   centres_interet_en: lineList,
   localisation: optionalText(100),
+  statut_disponibilite: z
+    .string()
+    .trim()
+    .transform((value) => value || null)
+    .pipe(z.enum(['en_poste', 'en_stage', 'disponible', 'freelance']).nullable()),
   email: z.string().trim().email('Saisissez une adresse e-mail valide.'),
   whatsapp: optionalText(20).refine(
     (value) => value === null || /^\+?[0-9 ]{6,20}$/.test(value),

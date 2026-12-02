@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import {
   BriefcaseBusiness,
   Check,
@@ -17,6 +18,7 @@ import {
   Plus,
   Search,
   Share2,
+  Settings,
   Trash2,
   UserRound,
   Wrench,
@@ -244,6 +246,19 @@ const moduleConfigs: Record<ContentTable, ModuleConfig> = {
       { name: 'image_partage_url', label: 'Image de partage', kind: 'url', uploadKind: 'image' },
     ],
   },
+  parametres: {
+    title: 'Maintenance',
+    singular: 'maintenance',
+    description: 'Mode maintenance et messages affichés aux visiteurs.',
+    titleField: 'maintenance_active',
+    subtitleField: 'maintenance_message_fr',
+    singleton: true,
+    fields: [
+      { name: 'maintenance_active', label: 'maintenanceActiveLabel', kind: 'checkbox', defaultValue: false },
+      { name: 'maintenance_message_fr', label: 'messageFrLabel', kind: 'textarea', maxLength: 300 },
+      { name: 'maintenance_message_en', label: 'messageEnLabel', kind: 'textarea', maxLength: 300 },
+    ],
+  },
 };
 
 const navigation: {
@@ -259,6 +274,7 @@ const navigation: {
   { id: 'liens_sociaux', label: 'Liens sociaux', Icon: Share2 },
   { id: 'apparence', label: 'Apparence', Icon: Palette },
   { id: 'seo', label: 'SEO', Icon: Search },
+  { id: 'parametres', label: 'Maintenance', Icon: Settings },
   { id: 'messages', label: 'Messages reçus', Icon: Mail },
 ];
 
@@ -306,6 +322,8 @@ function getRecords(
       return data.apparence ? [data.apparence] : [];
     case 'seo':
       return data.seo ? [data.seo] : [];
+    case 'parametres':
+      return data.parametres ? [data.parametres] : [];
     case 'messages':
       return data.messages;
   }
@@ -322,6 +340,7 @@ type AdminDashboardProps = {
 
 export function AdminDashboard({ data }: AdminDashboardProps) {
   const router = useRouter();
+  const tMaintenance = useTranslations('maintenanceAdmin');
   const [activeModule, setActiveModule] = useState<ModuleId>('overview');
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<object | null>(null);
@@ -330,10 +349,30 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
     message: string;
   } | null>(null);
 
-  const selectedConfig =
+  const selectedConfigBase =
     activeModule !== 'overview' && activeModule !== 'messages'
       ? moduleConfigs[activeModule]
       : null;
+  const maintenanceFieldLabels: Record<string, string> = {
+    maintenance_active: tMaintenance('maintenanceActiveLabel'),
+    maintenance_message_fr: tMaintenance('messageFrLabel'),
+    maintenance_message_en: tMaintenance('messageEnLabel'),
+  };
+  const selectedConfig =
+    selectedConfigBase && activeModule === 'parametres'
+      ? {
+          ...selectedConfigBase,
+          title: tMaintenance('title'),
+          singular: tMaintenance('singular'),
+          description: tMaintenance('description'),
+          fields: selectedConfigBase.fields.map((field) => ({
+            ...field,
+            label: maintenanceFieldLabels[field.name] ?? field.label,
+          })),
+        }
+      : selectedConfigBase;
+  const getNavigationLabel = (id: ModuleId, label: string) =>
+    id === 'parametres' ? tMaintenance('navigationLabel') : label;
   const records =
     activeModule === 'overview'
       ? []
@@ -493,6 +532,15 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
         </p>
       )}
 
+      {data.parametres?.maintenance_active && (
+        <p
+          className="mt-5 rounded-xl border border-ember-500/30 bg-ember-500/10 px-4 py-3 text-sm text-foreground"
+          role="status"
+        >
+          {tMaintenance('activeBanner')}
+        </p>
+      )}
+
       <div className="mt-8 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <nav
           className="card-surface flex gap-2 overflow-x-auto p-2 lg:sticky lg:top-6 lg:h-fit lg:flex-col lg:overflow-visible"
@@ -514,7 +562,7 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden />
-              {label}
+              {getNavigationLabel(id, label)}
               {id === 'messages' && data.messages.filter((message) => !message.lu).length > 0 && (
                 <span className="ml-auto rounded-full border border-edge px-2 py-0.5 text-xs text-foreground">
                   {data.messages.filter((message) => !message.lu).length}
@@ -570,7 +618,7 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
                       onClick={() => setActiveModule(id)}
                     >
                       <Icon className="mr-2 h-4 w-4" aria-hidden />
-                      {label}
+                      {getNavigationLabel(id, label)}
                     </Button>
                   ))}
                 </div>

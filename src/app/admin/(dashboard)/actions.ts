@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import {
@@ -9,6 +10,7 @@ import {
   competenceSchema,
   contentMutationSchema,
   experienceSchema,
+  maintenanceSchema,
   messageUpdateSchema,
   profileSchema,
   projectSchema,
@@ -272,6 +274,19 @@ export async function saveRecord(
           .from('seo')
           .upsert({ id: 1, ...parsed.data }, { onConflict: 'id' }),
         'Paramètres SEO enregistrés.',
+      );
+    }
+    case 'parametres': {
+      const parsed = maintenanceSchema.safeParse(values);
+      if (!parsed.success) {
+        return { success: false, message: invalidFieldsMessage };
+      }
+      const t = await getTranslations('maintenanceAdmin');
+      return runMutation(
+        supabase
+          .from('parametres')
+          .upsert({ id: 1, ...parsed.data }, { onConflict: 'id' }),
+        t('saved'),
       );
     }
   }

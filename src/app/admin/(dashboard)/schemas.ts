@@ -134,6 +134,12 @@ export const seoSchema = z.object({
   image_partage_url: optionalHttpsUrl,
 });
 
+export const maintenanceSchema = z.object({
+  maintenance_active: z.boolean(),
+  maintenance_message_fr: optionalText(300),
+  maintenance_message_en: optionalText(300),
+});
+
 export const brandColorOptions = [
   { value: '#EEF2FA', label: 'Bleu 50' },
   { value: '#D9E1F2', label: 'Bleu 100' },
@@ -182,6 +188,7 @@ export const contentSchemas = {
   liens_sociaux: socialLinkSchema,
   apparence: appearanceSchema,
   seo: seoSchema,
+  parametres: maintenanceSchema,
 };
 
 export type ContentTable = keyof typeof contentSchemas;
@@ -204,6 +211,7 @@ export const contentMutationSchema = z
       'liens_sociaux',
       'apparence',
       'seo',
+      'parametres',
     ]),
     values: z.record(z.string(), formValueSchema),
   })

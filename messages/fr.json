@@ -36,6 +36,21 @@
     "scrollToAboutLabel": "Faire défiler vers la section À propos",
     "scroll": "Défiler"
   },
+  "maintenance": {
+    "title": "Site en maintenance",
+    "defaultMessage": "Le site est temporairement indisponible. Merci de revenir bientôt."
+  },
+  "maintenanceAdmin": {
+    "navigationLabel": "Maintenance",
+    "title": "Maintenance",
+    "singular": "paramètres de maintenance",
+    "description": "Activez le mode maintenance et personnalisez les messages affichés aux visiteurs.",
+    "activeBanner": "Mode maintenance actif",
+    "maintenanceActiveLabel": "Activer le mode maintenance",
+    "messageFrLabel": "Message de maintenance (français)",
+    "messageEnLabel": "Message de maintenance (anglais)",
+    "saved": "Paramètres de maintenance enregistrés."
+  },
   "footer": {
     "copyright": "© {year} {name} — Tous droits réservés.",
     "backToTop": "Retour en haut"
@@ -69,6 +84,7 @@
     "invalidRequest": "Requête invalide.",
     "invalidFields": "Merci de vérifier les champs du formulaire.",
     "serviceUnavailable": "Le service de contact est momentanément indisponible. Réessayez plus tard.",
+    "maintenanceActive": "Le formulaire de contact est temporairement indisponible pendant la maintenance.",
     "saveFailed": "Votre message n’a pas pu être enregistré. Réessayez dans un instant.",
     "validation": {
       "nameMin": "Veuillez saisir votre nom (2 caractères minimum).",

@@ -11,11 +11,13 @@ import Experience from '@/components/public/experience';
 import Education from '@/components/public/education';
 import Contact from '@/components/public/contact';
 import Footer from '@/components/public/footer';
+import Maintenance from '@/components/public/maintenance';
 import {
   getApparence,
   getCompetences,
   getExperiences,
   getLiensSociaux,
+  getParametres,
   getProfil,
   getProjets,
   getSeo,
@@ -27,12 +29,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale: Locale =
     locales.find((supportedLocale) => supportedLocale === requestedLocale) ??
     defaultLocale;
-  const seo = await getSeo(locale);
+  const [seo, parametres] = await Promise.all([
+    getSeo(locale),
+    getParametres(),
+  ]);
   const images = seo.image_partage_url ? [seo.image_partage_url] : undefined;
 
   return {
     title: seo.titre_site,
     description: seo.description_site,
+    robots: parametres.maintenance_active
+      ? { index: false, follow: false }
+      : undefined,
     openGraph: {
       title: seo.titre_site,
       description: seo.description_site,
@@ -51,6 +59,11 @@ export default async function Home() {
   const locale: Locale =
     locales.find((supportedLocale) => supportedLocale === requestedLocale) ??
     defaultLocale;
+  const parametres = await getParametres();
+  if (parametres.maintenance_active) {
+    return <Maintenance locale={locale} parametres={parametres} />;
+  }
+
   const [profil, competences, projets, experiences, liensSociaux, apparence] =
     await Promise.all([
       getProfil(locale),

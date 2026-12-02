@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getTranslations } from 'next-intl/server';
+import { getParametres } from '@/lib/content';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { contactSchema } from '@/lib/contact-schema';
 
@@ -15,6 +16,23 @@ export async function OPTIONS() {
 
 export async function POST(request: Request) {
   const t = await getTranslations('contact');
+  let maintenanceActive: boolean;
+  try {
+    maintenanceActive = (await getParametres()).maintenance_active;
+  } catch (error) {
+    console.error('Contact submission could not check maintenance mode.', error);
+    return NextResponse.json(
+      { message: t('serviceUnavailable') },
+      { status: 503, headers: corsHeaders },
+    );
+  }
+  if (maintenanceActive) {
+    return NextResponse.json(
+      { message: t('maintenanceActive') },
+      { status: 503, headers: corsHeaders },
+    );
+  }
+
   const contentLength = request.headers.get('content-length');
   if (contentLength && Number(contentLength) > 64 * 1024) {
     return NextResponse.json(

@@ -36,6 +36,21 @@
     "scrollToAboutLabel": "Scroll to the About section",
     "scroll": "Scroll"
   },
+  "maintenance": {
+    "title": "Site under maintenance",
+    "defaultMessage": "The site is temporarily unavailable. Please check back soon."
+  },
+  "maintenanceAdmin": {
+    "navigationLabel": "Maintenance",
+    "title": "Maintenance",
+    "singular": "maintenance settings",
+    "description": "Enable maintenance mode and customize the messages shown to visitors.",
+    "activeBanner": "Maintenance mode is active",
+    "maintenanceActiveLabel": "Enable maintenance mode",
+    "messageFrLabel": "Maintenance message (French)",
+    "messageEnLabel": "Maintenance message (English)",
+    "saved": "Maintenance settings saved."
+  },
   "footer": {
     "copyright": "© {year} {name} — All rights reserved.",
     "backToTop": "Back to top"
@@ -69,6 +84,7 @@
     "invalidRequest": "Invalid request.",
     "invalidFields": "Please check the form fields.",
     "serviceUnavailable": "The contact service is temporarily unavailable. Please try again later.",
+    "maintenanceActive": "The contact form is temporarily unavailable during maintenance.",
     "saveFailed": "Your message could not be saved. Please try again shortly.",
     "validation": {
       "nameMin": "Enter your name (at least 2 characters).",

@@ -12,6 +12,7 @@ type ExperienceRow = Database['public']['Tables']['experiences']['Row'];
 type LienSocialRow = Database['public']['Tables']['liens_sociaux']['Row'];
 type ApparenceRow = Database['public']['Tables']['apparence']['Row'];
 type SeoRow = Database['public']['Tables']['seo']['Row'];
+type ParametresRow = Database['public']['Tables']['parametres']['Row'];
 
 export type ProfilContent = ProfilRow & {
   titre: string;
@@ -205,5 +206,13 @@ export async function getSeo(locale: Locale): Promise<SeoRow> {
   return readOrThrow<SeoRow>(
     supabase.from('seo').select('*').eq('id', 1).single(),
     'Impossible de charger les paramètres SEO.',
+  );
+}
+
+export async function getParametres(): Promise<ParametresRow> {
+  const supabase = await createSupabaseServerClient();
+  return readOrThrow<ParametresRow>(
+    supabase.from('parametres').select('*').eq('id', 1).single(),
+    'Impossible de charger les paramètres du site.',
   );
 }

@@ -13,6 +13,7 @@
     "projects": "Projets",
     "experience": "Expériences",
     "education": "Formation",
+    "certifications": "Certifications",
     "contact": "Contact",
     "mainNavigationLabel": "Navigation principale",
     "mobileNavigationLabel": "Navigation mobile"
@@ -163,6 +164,12 @@
     "eyebrow": "Formation",
     "headingLead": "Formations et",
     "headingHighlight": "certifications"
+  },
+  "certifications": {
+    "eyebrow": "Certifications",
+    "headingLead": "Certifications et",
+    "headingHighlight": "attestations",
+    "verify": "Vérifier"
   },
   "projects": {
     "eyebrow": "Réalisations",

@@ -13,6 +13,17 @@ type LienSocialRow = Database['public']['Tables']['liens_sociaux']['Row'];
 type ApparenceRow = Database['public']['Tables']['apparence']['Row'];
 type SeoRow = Database['public']['Tables']['seo']['Row'];
 type ParametresRow = Database['public']['Tables']['parametres']['Row'];
+type CertificationRow =
+  Database['public']['Tables']['certifications']['Row'];
+type PublicCertificationRow = Pick<
+  CertificationRow,
+  | 'id'
+  | 'titre_fr'
+  | 'titre_en'
+  | 'organisme'
+  | 'date_obtention'
+  | 'lien_verification'
+>;
 
 export type ProfilContent = ProfilRow & {
   titre: string;
@@ -35,6 +46,13 @@ export type ProjetContent = ProjetRow & {
 export type ExperienceContent = ExperienceRow & {
   intitule: string;
   description: string | null;
+};
+
+export type CertificationContent = Omit<
+  PublicCertificationRow,
+  'titre_fr' | 'titre_en'
+> & {
+  titre: string;
 };
 
 function localizedText(fr: string, en: string | null, locale: Locale) {
@@ -215,4 +233,32 @@ export async function getParametres(): Promise<ParametresRow> {
     supabase.from('parametres').select('*').eq('id', 1).single(),
     'Impossible de charger les paramètres du site.',
   );
+}
+
+export async function getCertifications(
+  locale: Locale,
+): Promise<CertificationContent[]> {
+  const supabase = await createSupabaseServerClient();
+  const certifications = await readOrThrow<PublicCertificationRow[]>(
+    supabase
+      .from('certifications')
+      .select(
+        'id, titre_fr, titre_en, organisme, date_obtention, lien_verification',
+      )
+      .eq('affichee', true)
+      .order('date_obtention', { ascending: false }),
+    'Impossible de charger les certifications.',
+  );
+
+  return certifications.map((certification) => ({
+    id: certification.id,
+    titre: localizedText(
+      certification.titre_fr,
+      certification.titre_en,
+      locale,
+    ),
+    organisme: certification.organisme,
+    date_obtention: certification.date_obtention,
+    lien_verification: certification.lien_verification,
+  }));
 }

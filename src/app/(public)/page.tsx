@@ -9,11 +9,13 @@ import Skills from '@/components/public/skills';
 import Projects from '@/components/public/projects';
 import Experience from '@/components/public/experience';
 import Education from '@/components/public/education';
+import Certifications from '@/components/public/certifications';
 import Contact from '@/components/public/contact';
 import Footer from '@/components/public/footer';
 import Maintenance from '@/components/public/maintenance';
 import {
   getApparence,
+  getCertifications,
   getCompetences,
   getExperiences,
   getLiensSociaux,
@@ -64,15 +66,23 @@ export default async function Home() {
     return <Maintenance locale={locale} parametres={parametres} />;
   }
 
-  const [profil, competences, projets, experiences, liensSociaux, apparence] =
-    await Promise.all([
-      getProfil(locale),
-      getCompetences(locale),
-      getProjets(locale),
-      getExperiences(locale),
-      getLiensSociaux(locale),
-      getApparence(locale),
-    ]);
+  const [
+    profil,
+    competences,
+    projets,
+    experiences,
+    liensSociaux,
+    apparence,
+    certifications,
+  ] = await Promise.all([
+    getProfil(locale),
+    getCompetences(locale),
+    getProjets(locale),
+    getExperiences(locale),
+    getLiensSociaux(locale),
+    getApparence(locale),
+    getCertifications(locale),
+  ]);
 
   const projectCards = projets.map((projet) => ({
     slug: projet.slug,
@@ -135,7 +145,11 @@ export default async function Home() {
     <ThemeProvider darkModeEnabled={apparence.mode_sombre_actif}>
       <div style={style}>
         <ScrollProgress />
-        <Header initials={initials} cvUrl={profil.cv_url} />
+        <Header
+          initials={initials}
+          cvUrl={profil.cv_url}
+          hasCertifications={certifications.length > 0}
+        />
         <main id="contenu" tabIndex={-1}>
           <Hero profil={profil} />
           <About profil={profil} />
@@ -143,6 +157,7 @@ export default async function Home() {
           <Projects projects={projectCards} />
           <Experience experiences={careerItems} />
           <Education education={educationItems} />
+          <Certifications certifications={certifications} locale={locale} />
           <Contact profil={profil} liensSociaux={liensSociaux} />
         </main>
         <Footer nom={profil.nom} initials={initials} />

@@ -16,18 +16,24 @@ const navItems = [
   { id: 'realisations', label: 'projects' },
   { id: 'experiences', label: 'experience' },
   { id: 'formation', label: 'education' },
+  { id: 'certifications', label: 'certifications' },
   { id: 'contact', label: 'contact' },
 ];
 
 export default function Header({
   initials,
   cvUrl,
+  hasCertifications,
 }: {
   initials: string;
   cvUrl: string | null;
+  hasCertifications: boolean;
 }) {
   const tNav = useTranslations('nav');
   const tHeader = useTranslations('header');
+  const displayedNavItems = hasCertifications
+    ? navItems
+    : navItems.filter((item) => item.id !== 'certifications');
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('accueil');
@@ -102,24 +108,27 @@ export default function Header({
           : 'bg-transparent'
       }`}
     >
-      <div className="container-x flex h-16 items-center justify-between sm:h-[4.5rem]">
+      <div className="container-x flex h-16 items-center gap-5 sm:h-[4.5rem] xl:gap-6">
         <Link
           href="#accueil"
-          className="font-heading text-lg font-semibold tracking-tight"
+          className="shrink-0 font-heading text-lg font-semibold tracking-tight"
           aria-label={tHeader('backToTopLabel')}
         >
           <span className="text-foreground">{initials}</span>
           <span className="text-ember-500">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label={tNav('mainNavigationLabel')}>
-          {navItems.map((item) => (
+        <nav
+          className="hidden min-w-0 flex-1 items-center justify-center xl:flex"
+          aria-label={tNav('mainNavigationLabel')}
+        >
+          {displayedNavItems.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               onClick={() => lockNav(item.id)}
               aria-current={active === item.id ? 'true' : undefined}
-              className={`group relative rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ease-out ${
+              className={`group relative whitespace-nowrap rounded-full px-2.5 py-2 text-sm transition-colors duration-300 ease-out ${
                 active === item.id
                   ? 'text-foreground'
                   : 'text-muted-foreground hover:text-foreground'
@@ -135,13 +144,13 @@ export default function Header({
               <span className="relative">{tNav(item.label)}</span>
               <span
                 aria-hidden
-                className="absolute inset-x-3.5 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-300 to-ember-400 transition-transform duration-500 ease-out group-hover:scale-x-100"
+                className="absolute inset-x-2.5 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-300 to-ember-400 transition-transform duration-500 ease-out group-hover:scale-x-100"
               />
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitch />
           <ThemeSwitch />
           <Button
@@ -188,7 +197,7 @@ export default function Header({
               className="container-x flex flex-col gap-1 py-4"
               aria-label={tNav('mobileNavigationLabel')}
             >
-              {navItems.map((item, index) => (
+              {displayedNavItems.map((item, index) => (
                 <motion.a
                   key={item.id}
                   href={`#${item.id}`}

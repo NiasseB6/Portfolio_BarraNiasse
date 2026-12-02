@@ -21,6 +21,7 @@ type ProfilRow = {
   centres_interet_fr: string[];
   centres_interet_en: string[];
   localisation: string | null;
+  statut_disponibilite: 'en_poste' | 'en_stage' | 'disponible' | 'freelance' | null;
   email: string;
   whatsapp: string | null;
   photo_url: string | null;
@@ -110,6 +111,41 @@ type SeoRow = {
   updated_at: string;
 };
 
+type ParametresRow = {
+  id: number;
+  maintenance_active: boolean;
+  maintenance_message_fr: string | null;
+  maintenance_message_en: string | null;
+  updated_at: string;
+};
+
+type RessourceRow = {
+  id: string;
+  type: 'fichier' | 'lien';
+  titre: string;
+  description: string | null;
+  url: string | null;
+  fichier_path: string | null;
+  source: string | null;
+  module: string | null;
+  thematique: string | null;
+  competence_id: string | null;
+  created_at: string;
+};
+
+type CertificationRow = {
+  id: string;
+  titre_fr: string;
+  titre_en: string | null;
+  organisme: string;
+  date_obtention: string;
+  lien_verification: string | null;
+  attestation_path: string | null;
+  affichee: boolean;
+  ordre: number;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -118,7 +154,13 @@ export type Database = {
         ProfilRow,
         'nom' | 'titre_fr' | 'accroche_fr' | 'a_propos_fr' | 'email'
       >;
+      parametres: Table<ParametresRow>;
       competences: Table<CompetenceRow, 'nom_fr' | 'categorie_fr'>;
+      ressources: Table<RessourceRow, 'type' | 'titre'>;
+      certifications: Table<
+        CertificationRow,
+        'titre_fr' | 'organisme' | 'date_obtention'
+      >;
       projets: Table<
         ProjetRow,
         'slug' | 'titre_fr' | 'description_courte_fr'

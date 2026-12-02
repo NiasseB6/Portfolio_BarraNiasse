@@ -37,6 +37,7 @@ export default function Header({
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('accueil');
+  const [pendingNavId, setPendingNavId] = useState<string | null>(null);
   const lockRef = useRef<number | null>(null);
 
   const lockNav = (id: string) => {
@@ -88,6 +89,20 @@ export default function Header({
       document.body.style.overflow = '';
     };
   }, [open]);
+
+  useEffect(() => {
+    if (open || !pendingNavId) return;
+
+    window.history.pushState(null, '', `#${pendingNavId}`);
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById(pendingNavId)
+        ?.scrollIntoView({ block: 'start' });
+      setPendingNavId(null);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, pendingNavId]);
 
   useEffect(() => {
     if (!open) return;
@@ -150,7 +165,7 @@ export default function Header({
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <LanguageSwitch />
           <ThemeSwitch />
           <Button
@@ -203,15 +218,9 @@ export default function Header({
                   href={`#${item.id}`}
                   onClick={(event) => {
                     event.preventDefault();
-                    document.body.style.overflow = '';
                     lockNav(item.id);
+                    setPendingNavId(item.id);
                     setOpen(false);
-                    window.history.pushState(null, '', `#${item.id}`);
-                    window.requestAnimationFrame(() => {
-                      document
-                        .getElementById(item.id)
-                        ?.scrollIntoView({ block: 'start' });
-                    });
                   }}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}

@@ -15,6 +15,7 @@ import {
   messageUpdateSchema,
   profileSchema,
   projectSchema,
+  resourceSchema,
   seoSchema,
   socialLinkSchema,
   type ContentTable,
@@ -319,6 +320,31 @@ export async function saveRecord(
         'Certification créée.',
       );
     }
+    case 'ressources': {
+      const parsed = resourceSchema.safeParse(values);
+      if (!parsed.success) {
+        return { success: false, message: invalidFieldsMessage };
+      }
+      if (recordId) {
+        const validId = z.string().uuid().safeParse(recordId);
+        if (!validId.success) {
+          return { success: false, message: invalidFieldsMessage };
+        }
+        return runMutation(
+          supabase
+            .from('ressources')
+            .update(parsed.data)
+            .eq('id', validId.data)
+            .select('id')
+            .single(),
+          'Ressource mise à jour.',
+        );
+      }
+      return runMutation(
+        supabase.from('ressources').insert(parsed.data).select('id').single(),
+        'Ressource créée.',
+      );
+    }
   }
 }
 
@@ -329,6 +355,7 @@ const deletableTableSchema = z.enum([
   'liens_sociaux',
   'messages',
   'certifications',
+  'ressources',
 ]);
 
 export async function deleteRecord(
@@ -415,6 +442,56 @@ export async function deleteRecord(
         successMessage,
         deleteErrorMessage,
       );
+    case 'ressources': {
+      let resource: { type: 'fichier' | 'lien'; fichier_path: string | null };
+      try {
+        const result = await supabase
+          .from('ressources')
+          .select('type, fichier_path')
+          .eq('id', recordId.data)
+          .single();
+        if (result.error || !result.data) {
+          if (result.error) logActionFailure('resource lookup', result.error);
+          return { success: false, message: deleteErrorMessage };
+        }
+        resource = result.data;
+      } catch (error) {
+        logActionFailure('resource lookup', error);
+        return { success: false, message: deleteErrorMessage };
+      }
+
+      if (resource.type === 'fichier') {
+        const filePath = resourceSchema.shape.fichier_path.safeParse(
+          resource.fichier_path,
+        );
+        if (!filePath.success || !filePath.data) {
+          return { success: false, message: deleteErrorMessage };
+        }
+        try {
+          const { error } = await supabase.storage
+            .from('ressources')
+            .remove([filePath.data]);
+          if (error) {
+            logActionFailure('resource file deletion', error);
+            return { success: false, message: deleteErrorMessage };
+          }
+        } catch (error) {
+          logActionFailure('resource file deletion', error);
+          return { success: false, message: deleteErrorMessage };
+        }
+      }
+
+      return runMutation(
+        supabase
+          .from('ressources')
+          .delete()
+          .eq('id', recordId.data)
+          .select('id')
+          .single(),
+        'Ressource supprimée.',
+        deleteErrorMessage,
+      );
+    }
   }
 
   return { success: false, message: invalidFieldsMessage };

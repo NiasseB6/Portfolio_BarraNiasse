@@ -52,6 +52,22 @@
     "messageEnLabel": "Message de maintenance (anglais)",
     "saved": "Paramètres de maintenance enregistrés."
   },
+  "resourcesAdmin": {
+    "searchLabel": "Recherche par titre",
+    "searchPlaceholder": "Rechercher une ressource",
+    "typeLabel": "Type",
+    "allTypes": "Tous les types",
+    "linkType": "Lien",
+    "fileType": "Fichier",
+    "moduleLabel": "Module",
+    "allModules": "Tous les modules",
+    "thematiqueLabel": "Thématique",
+    "allThematics": "Toutes les thématiques",
+    "competenceLabel": "Compétence",
+    "allCompetences": "Toutes les compétences",
+    "resetFilters": "Réinitialiser",
+    "noResults": "Aucune ressource ne correspond à ces filtres."
+  },
   "footer": {
     "copyright": "© {year} {name} — Tous droits réservés.",
     "backToTop": "Retour en haut"

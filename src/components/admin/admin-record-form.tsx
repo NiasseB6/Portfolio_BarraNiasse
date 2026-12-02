@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,17 @@ import {
 import type { AdminField } from './field-types';
 
 type FormValue = string | number | boolean | null | string[];
+
+const resourceMimeTypes = [
+  'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'text/plain',
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+];
 
 type AdminRecordFormProps = {
   table: ContentTable;
@@ -68,6 +79,17 @@ function getDefaultValue(record: object | null | undefined, field: AdminField) {
 }
 
 function hasExpectedSignature(type: string, bytes: Uint8Array) {
+  if (
+    type ===
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+    type ===
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation' ||
+    type ===
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  ) {
+    return bytes[0] === 0x50 && bytes[1] === 0x4b;
+  }
+  if (type === 'text/plain') return true;
   if (type === 'image/jpeg') {
     return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   }
@@ -125,7 +147,17 @@ export function AdminRecordForm({
     resolver: zodResolver(contentMutationSchema),
     defaultValues,
   });
+  const resourceType = watch('values.type');
   const formValuesNow = watch('values');
+
+  useEffect(() => {
+    if (table !== 'ressources') return;
+    if (resourceType === 'lien') {
+      setValue('values.fichier_path', '');
+    } else if (resourceType === 'fichier') {
+      setValue('values.url', '');
+    }
+  }, [resourceType, setValue, table]);
 
   const submit = handleSubmit(async (values) => {
     clearErrors('root');
@@ -158,15 +190,24 @@ export function AdminRecordForm({
         ? ['image/jpeg', 'image/png', 'image/webp']
         : field.uploadKind === 'attestation'
           ? ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+          : field.uploadKind === 'resource'
+            ? resourceMimeTypes
           : ['application/pdf'];
-    const maxSize = field.uploadKind === 'image' ? 512000 : 5242880;
+    const maxSize =
+      field.uploadKind === 'image'
+        ? 512000
+        : field.uploadKind === 'resource'
+          ? 20 * 1024 * 1024
+          : 5242880;
     if (!allowedTypes.includes(file.type) || file.size === 0 || file.size > maxSize) {
       setUploadError(
         field.uploadKind === 'image'
           ? 'Choisissez une image JPG, PNG ou WebP de 500 Ko maximum.'
           : field.uploadKind === 'attestation'
             ? 'Choisissez un PDF, JPG, PNG ou WebP de 5 Mo maximum.'
-            : 'Choisissez un document PDF de 5 Mo maximum.',
+            : field.uploadKind === 'resource'
+              ? 'Choisissez un fichier autorisé de 20 Mo maximum.'
+              : 'Choisissez un document PDF de 5 Mo maximum.',
       );
       return;
     }
@@ -199,12 +240,21 @@ export function AdminRecordForm({
           ? 'images'
           : field.uploadKind === 'attestation'
             ? 'attestations'
+            : field.uploadKind === 'resource'
+              ? 'ressources'
             : 'documents';
       const extensionByType: Record<string, string> = {
         'image/jpeg': 'jpg',
         'image/png': 'png',
         'image/webp': 'webp',
         'application/pdf': 'pdf',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+          'docx',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+          'pptx',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
+          'xlsx',
+        'text/plain': 'txt',
       };
       const path = `${user.id}/${crypto.randomUUID()}.${extensionByType[file.type]}`;
       const { error: uploadError } = await supabase.storage
@@ -218,7 +268,10 @@ export function AdminRecordForm({
 
       const current = getValues('values')[field.name];
       let nextValue: FormValue;
-      if (field.uploadKind === 'attestation') {
+      if (
+        field.uploadKind === 'attestation' ||
+        field.uploadKind === 'resource'
+      ) {
         nextValue = path;
       } else {
         const { data } = supabase.storage.from(bucket).getPublicUrl(path);
@@ -241,10 +294,13 @@ export function AdminRecordForm({
     }
   }
 
-  async function openAttestation(path: string) {
+  async function openPrivateFile(
+    path: string,
+    bucket: 'attestations' | 'ressources',
+  ) {
     const openedWindow = window.open('about:blank', '_blank');
     if (!openedWindow) {
-      setUploadError('Autorisez les fenêtres contextuelles pour ouvrir l’attestation.');
+      setUploadError('Autorisez les fenêtres contextuelles pour ouvrir le fichier.');
       return;
     }
     openedWindow.opener = null;
@@ -252,21 +308,21 @@ export function AdminRecordForm({
     try {
       const supabase = createSupabaseBrowserClient();
       const { data, error } = await supabase.storage
-        .from('attestations')
+        .from(bucket)
         .createSignedUrl(path, 60);
       if (error || !data?.signedUrl) {
         openedWindow.close();
-        setUploadError('L’attestation n’a pas pu être ouverte. Vérifiez vos droits puis réessayez.');
+        setUploadError('Le fichier n’a pas pu être ouvert. Vérifiez vos droits puis réessayez.');
         return;
       }
       openedWindow.location.href = data.signedUrl;
     } catch (error) {
       openedWindow.close();
       console.error(
-        'Attestation preview failed.',
+        'Private file preview failed.',
         error instanceof Error ? error.name : typeof error,
       );
-      setUploadError('L’attestation n’a pas pu être ouverte. Réessayez.');
+      setUploadError('Le fichier n’a pas pu être ouvert. Réessayez.');
     }
   }
 
@@ -274,6 +330,13 @@ export function AdminRecordForm({
     <form className="space-y-5" onSubmit={submit} noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map((field) => {
+          if (
+            table === 'ressources' &&
+            ((field.name === 'url' && resourceType !== 'lien') ||
+              (field.name === 'fichier_path' && resourceType !== 'fichier'))
+          ) {
+            return null;
+          }
           const fieldPath = `values.${field.name}` as `values.${string}`;
           const fieldValue = formValuesNow[field.name];
           const error = getFieldState(fieldPath).error;
@@ -360,7 +423,9 @@ export function AdminRecordForm({
                           ? 'JPG, PNG ou WebP · 500 Ko maximum'
                           : field.uploadKind === 'attestation'
                             ? 'PDF, JPG, PNG ou WebP · 5 Mo maximum'
-                            : 'PDF · 5 Mo maximum'}
+                            : field.uploadKind === 'resource'
+                              ? 'PDF, Word, PowerPoint, Excel, texte, JPG, PNG ou WebP · 20 Mo maximum'
+                              : 'PDF · 5 Mo maximum'}
                       </p>
                       <Input
                         type="file"
@@ -369,7 +434,9 @@ export function AdminRecordForm({
                             ? 'image/jpeg,image/png,image/webp'
                             : field.uploadKind === 'attestation'
                               ? 'application/pdf,image/jpeg,image/png,image/webp'
-                              : 'application/pdf'
+                              : field.uploadKind === 'resource'
+                                ? resourceMimeTypes.join(',')
+                                : 'application/pdf'
                         }
                         aria-label={`Importer : ${field.label}`}
                         disabled={uploadingField === field.name}
@@ -377,15 +444,25 @@ export function AdminRecordForm({
                           uploadFile(field, event.currentTarget.files?.[0])
                         }
                       />
-                      {field.uploadKind === 'attestation' &&
+                      {(field.uploadKind === 'attestation' ||
+                        field.uploadKind === 'resource') &&
                         typeof fieldValue === 'string' &&
                         fieldValue && (
                           <Button
                             type="button"
                             variant="outline"
-                            onClick={() => openAttestation(fieldValue)}
+                            onClick={() =>
+                              openPrivateFile(
+                                fieldValue,
+                                field.uploadKind === 'resource'
+                                  ? 'ressources'
+                                  : 'attestations',
+                              )
+                            }
                           >
-                            Voir l’attestation
+                            {field.uploadKind === 'resource'
+                              ? 'Ouvrir'
+                              : 'Voir l’attestation'}
                           </Button>
                         )}
                       {uploadingField === field.name && (

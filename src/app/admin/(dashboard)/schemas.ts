@@ -167,6 +167,65 @@ export const certificationSchema = z.object({
   ordre: z.number().int(),
 });
 
+const optionalResourcePath = optionalText(512).refine(
+  (value) =>
+    value === null ||
+    /^[^/\\]+\/[^/\\]+\.(pdf|docx|pptx|xlsx|txt|jpe?g|png|webp)$/i.test(value),
+  'Le chemin du fichier est invalide.',
+);
+
+const optionalUuid = z
+  .string()
+  .trim()
+  .transform((value) => value || null)
+  .pipe(z.string().uuid().nullable());
+
+export const resourceSchema = z
+  .object({
+    type: z.enum(['lien', 'fichier']),
+    titre: requiredText(150),
+    description: optionalText(1000),
+    url: optionalHttpsUrl,
+    fichier_path: optionalResourcePath,
+    source: optionalText(60),
+    module: optionalText(100),
+    thematique: optionalText(100),
+    competence_id: optionalUuid,
+  })
+  .superRefine((resource, context) => {
+    if (resource.type === 'lien') {
+      if (!resource.url) {
+        context.addIssue({
+          code: 'custom',
+          path: ['url'],
+          message: 'Saisissez une URL HTTPS.',
+        });
+      }
+      if (resource.fichier_path !== null) {
+        context.addIssue({
+          code: 'custom',
+          path: ['fichier_path'],
+          message: 'Un lien ne peut pas avoir de fichier associé.',
+        });
+      }
+    } else {
+      if (!resource.fichier_path) {
+        context.addIssue({
+          code: 'custom',
+          path: ['fichier_path'],
+          message: 'Ajoutez un fichier.',
+        });
+      }
+      if (resource.url !== null) {
+        context.addIssue({
+          code: 'custom',
+          path: ['url'],
+          message: 'Un fichier ne peut pas avoir de lien associé.',
+        });
+      }
+    }
+  });
+
 export const brandColorOptions = [
   { value: '#EEF2FA', label: 'Bleu 50' },
   { value: '#D9E1F2', label: 'Bleu 100' },
@@ -217,6 +276,7 @@ export const contentSchemas = {
   seo: seoSchema,
   parametres: maintenanceSchema,
   certifications: certificationSchema,
+  ressources: resourceSchema,
 };
 
 export type ContentTable = keyof typeof contentSchemas;
@@ -241,6 +301,7 @@ export const contentMutationSchema = z
       'seo',
       'parametres',
       'certifications',
+      'ressources',
     ]),
     values: z.record(z.string(), formValueSchema),
   })

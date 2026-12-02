@@ -20,7 +20,7 @@ export type AdminField = {
   min?: number;
   max?: number;
   defaultValue?: string | number | boolean | null;
-  uploadKind?: 'image' | 'document' | 'attestation';
+  uploadKind?: 'image' | 'document' | 'attestation' | 'resource';
   readOnly?: boolean;
   options?: { value: string; label: string }[];
 };

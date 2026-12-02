@@ -52,6 +52,22 @@
     "messageEnLabel": "Maintenance message (English)",
     "saved": "Maintenance settings saved."
   },
+  "resourcesAdmin": {
+    "searchLabel": "Search by title",
+    "searchPlaceholder": "Search resources",
+    "typeLabel": "Type",
+    "allTypes": "All types",
+    "linkType": "Link",
+    "fileType": "File",
+    "moduleLabel": "Module",
+    "allModules": "All modules",
+    "thematiqueLabel": "Topic",
+    "allThematics": "All topics",
+    "competenceLabel": "Skill",
+    "allCompetences": "All skills",
+    "resetFilters": "Reset",
+    "noResults": "No resources match these filters."
+  },
   "footer": {
     "copyright": "© {year} {name} — All rights reserved.",
     "backToTop": "Back to top"

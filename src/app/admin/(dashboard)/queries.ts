@@ -15,6 +15,7 @@ export type AdminDashboardData = {
   seo: Tables['seo']['Row'] | null;
   parametres: Tables['parametres']['Row'] | null;
   certifications: Tables['certifications']['Row'][];
+  ressources: Tables['ressources']['Row'][];
   messages: Tables['messages']['Row'][];
 };
 
@@ -32,6 +33,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       seoResult,
       parametresResult,
       certificationsResult,
+      ressourcesResult,
       messagesResult,
     ] = await Promise.all([
       supabase.from('profil').select('*').eq('id', 1).maybeSingle(),
@@ -43,6 +45,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       supabase.from('seo').select('*').eq('id', 1).maybeSingle(),
       supabase.from('parametres').select('*').eq('id', 1).maybeSingle(),
       supabase.from('certifications').select('*').order('ordre'),
+      supabase.from('ressources').select('*').order('created_at', { ascending: false }),
       supabase.from('messages').select('*').order('created_at', { ascending: false }),
     ]);
 
@@ -56,6 +59,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       seoResult.error ||
       parametresResult.error ||
       certificationsResult.error ||
+      ressourcesResult.error ||
       messagesResult.error
     ) {
       throw new Error('Échec du chargement des contenus.');
@@ -71,6 +75,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       seo: seoResult.data,
       parametres: parametresResult.data,
       certifications: certificationsResult.data,
+      ressources: ressourcesResult.data,
       messages: messagesResult.data,
     };
   } catch {

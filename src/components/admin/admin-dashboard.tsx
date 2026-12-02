@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
   BriefcaseBusiness,
+  BookOpen,
   Check,
   Circle,
   ExternalLink,
@@ -24,6 +25,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   Dialog,
   DialogContent,
@@ -53,6 +55,7 @@ type DeletableTable =
   | 'experiences'
   | 'liens_sociaux'
   | 'certifications'
+  | 'ressources'
   | 'messages';
 
 type ModuleConfig = {
@@ -64,6 +67,32 @@ type ModuleConfig = {
   fields: AdminField[];
   singleton?: boolean;
 };
+
+type ResourceFilters = {
+  title: string;
+  type: string;
+  module: string;
+  thematique: string;
+  competenceId: string;
+};
+
+const initialResourceFilters: ResourceFilters = {
+  title: '',
+  type: '',
+  module: '',
+  thematique: '',
+  competenceId: '',
+};
+
+function getUniqueResourceValues(values: (string | null)[]) {
+  return Array.from(
+    new Set(
+      values
+        .map((value) => value?.trim() ?? '')
+        .filter(Boolean),
+    ),
+  ).sort((first, second) => first.localeCompare(second));
+}
 
 const moduleConfigs: Record<ContentTable, ModuleConfig> = {
   profil: {
@@ -283,6 +312,45 @@ const moduleConfigs: Record<ContentTable, ModuleConfig> = {
       { name: 'ordre', label: 'Ordre', kind: 'number', defaultValue: 0 },
     ],
   },
+  ressources: {
+    title: 'Ressources',
+    singular: 'ressource',
+    description: 'Cours, documents et liens privés réservés à l’administration.',
+    titleField: 'titre',
+    subtitleField: 'source',
+    fields: [
+      {
+        name: 'type',
+        label: 'Type',
+        kind: 'select',
+        required: true,
+        defaultValue: 'lien',
+        options: [
+          { value: 'lien', label: 'Lien' },
+          { value: 'fichier', label: 'Fichier' },
+        ],
+      },
+      { name: 'titre', label: 'Titre', kind: 'text', required: true, maxLength: 150 },
+      { name: 'url', label: 'URL HTTPS', kind: 'url' },
+      {
+        name: 'fichier_path',
+        label: 'Fichier',
+        kind: 'text',
+        readOnly: true,
+        uploadKind: 'resource',
+      },
+      { name: 'description', label: 'Description', kind: 'textarea', maxLength: 1000 },
+      { name: 'source', label: 'Source', kind: 'text', maxLength: 60 },
+      { name: 'module', label: 'Module', kind: 'text', maxLength: 100 },
+      { name: 'thematique', label: 'Thématique', kind: 'text', maxLength: 100 },
+      {
+        name: 'competence_id',
+        label: 'Compétence associée',
+        kind: 'select',
+        options: [{ value: '', label: 'Aucune compétence' }],
+      },
+    ],
+  },
 };
 
 const navigation: {
@@ -300,6 +368,7 @@ const navigation: {
   { id: 'seo', label: 'SEO', Icon: Search },
   { id: 'parametres', label: 'Maintenance', Icon: Settings },
   { id: 'certifications', label: 'Certifications', Icon: Check },
+  { id: 'ressources', label: 'Ressources', Icon: BookOpen },
   { id: 'messages', label: 'Messages reçus', Icon: Mail },
 ];
 
@@ -351,6 +420,8 @@ function getRecords(
       return data.parametres ? [data.parametres] : [];
     case 'certifications':
       return data.certifications;
+    case 'ressources':
+      return data.ressources;
     case 'messages':
       return data.messages;
   }
@@ -368,7 +439,10 @@ type AdminDashboardProps = {
 export function AdminDashboard({ data }: AdminDashboardProps) {
   const router = useRouter();
   const tMaintenance = useTranslations('maintenanceAdmin');
+  const tResources = useTranslations('resourcesAdmin');
   const [activeModule, setActiveModule] = useState<ModuleId>('overview');
+  const [resourceFilters, setResourceFilters] =
+    useState<ResourceFilters>(initialResourceFilters);
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<object | null>(null);
   const [notice, setNotice] = useState<{
@@ -397,13 +471,64 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
             label: maintenanceFieldLabels[field.name] ?? field.label,
           })),
         }
-      : selectedConfigBase;
+      : selectedConfigBase && activeModule === 'ressources'
+        ? {
+            ...selectedConfigBase,
+            fields: selectedConfigBase.fields.map((field) =>
+              field.name === 'competence_id'
+                ? {
+                    ...field,
+                    options: [
+                      { value: '', label: 'Aucune compétence' },
+                      ...data.competences.map((competence) => ({
+                        value: competence.id,
+                        label: competence.nom_fr,
+                      })),
+                    ],
+                  }
+                : field,
+            ),
+          }
+        : selectedConfigBase;
   const getNavigationLabel = (id: ModuleId, label: string) =>
     id === 'parametres' ? tMaintenance('navigationLabel') : label;
+  const resourceTypes = Array.from(
+    new Set(data.ressources.map((resource) => resource.type)),
+  ).sort();
+  const resourceModules = getUniqueResourceValues(
+    data.ressources.map((resource) => resource.module),
+  );
+  const resourceThematics = getUniqueResourceValues(
+    data.ressources.map((resource) => resource.thematique),
+  );
+  const resourceCompetenceIds = new Set(
+    data.ressources
+      .map((resource) => resource.competence_id)
+      .filter((id): id is string => id !== null),
+  );
+  const resourceCompetences = data.competences
+    .filter((competence) => resourceCompetenceIds.has(competence.id))
+    .sort((first, second) => first.nom_fr.localeCompare(second.nom_fr));
+  const normalizedTitleFilter = resourceFilters.title.trim().toLocaleLowerCase();
+  const filteredResources = data.ressources.filter(
+    (resource) =>
+      (!normalizedTitleFilter ||
+        resource.titre.toLocaleLowerCase().includes(normalizedTitleFilter)) &&
+      (!resourceFilters.type || resource.type === resourceFilters.type) &&
+      (!resourceFilters.module ||
+        resource.module?.trim() === resourceFilters.module) &&
+      (!resourceFilters.thematique ||
+        resource.thematique?.trim() === resourceFilters.thematique) &&
+      (!resourceFilters.competenceId ||
+        resource.competence_id === resourceFilters.competenceId),
+  );
+  const hasActiveResourceFilters = Object.values(resourceFilters).some(Boolean);
   const records =
     activeModule === 'overview'
       ? []
-      : getRecords(data, activeModule);
+      : activeModule === 'ressources'
+        ? filteredResources
+        : getRecords(data, activeModule);
   const isSingleton = selectedConfig?.singleton === true;
 
   function openEditor(record: object | null) {
@@ -489,7 +614,8 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
     activeModule === 'projets' ||
     activeModule === 'experiences' ||
     activeModule === 'liens_sociaux' ||
-    activeModule === 'certifications'
+    activeModule === 'certifications' ||
+    activeModule === 'ressources'
       ? activeModule
       : undefined;
   const activeNavigationItem = navigation.find(
@@ -749,9 +875,137 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
                 </Button>
               </div>
 
+              {activeModule === 'ressources' && (
+                <div className="card-surface grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-6">
+                    <label className="space-y-2">
+                      <span className="text-sm text-foreground">
+                        {tResources('searchLabel')}
+                      </span>
+                      <span className="relative block">
+                        <Search
+                          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                          aria-hidden
+                        />
+                        <Input
+                          value={resourceFilters.title}
+                          onChange={(event) =>
+                            setResourceFilters((current) => ({
+                              ...current,
+                              title: event.target.value,
+                            }))
+                          }
+                          placeholder={tResources('searchPlaceholder')}
+                          className="pl-9"
+                        />
+                      </span>
+                    </label>
+                    <label className="space-y-2">
+                      <span className="text-sm text-foreground">
+                        {tResources('typeLabel')}
+                      </span>
+                      <select
+                        value={resourceFilters.type}
+                        onChange={(event) =>
+                          setResourceFilters((current) => ({
+                            ...current,
+                            type: event.target.value,
+                          }))
+                        }
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <option value="">{tResources('allTypes')}</option>
+                        {resourceTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type === 'lien'
+                              ? tResources('linkType')
+                              : tResources('fileType')}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="space-y-2">
+                      <span className="text-sm text-foreground">
+                        {tResources('moduleLabel')}
+                      </span>
+                      <select
+                        value={resourceFilters.module}
+                        onChange={(event) =>
+                          setResourceFilters((current) => ({
+                            ...current,
+                            module: event.target.value,
+                          }))
+                        }
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <option value="">{tResources('allModules')}</option>
+                        {resourceModules.map((moduleName) => (
+                          <option key={moduleName} value={moduleName}>
+                            {moduleName}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="space-y-2">
+                      <span className="text-sm text-foreground">
+                        {tResources('thematiqueLabel')}
+                      </span>
+                      <select
+                        value={resourceFilters.thematique}
+                        onChange={(event) =>
+                          setResourceFilters((current) => ({
+                            ...current,
+                            thematique: event.target.value,
+                          }))
+                        }
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <option value="">{tResources('allThematics')}</option>
+                        {resourceThematics.map((thematique) => (
+                          <option key={thematique} value={thematique}>
+                            {thematique}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="space-y-2">
+                      <span className="text-sm text-foreground">
+                        {tResources('competenceLabel')}
+                      </span>
+                      <select
+                        value={resourceFilters.competenceId}
+                        onChange={(event) =>
+                          setResourceFilters((current) => ({
+                            ...current,
+                            competenceId: event.target.value,
+                          }))
+                        }
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <option value="">{tResources('allCompetences')}</option>
+                        {resourceCompetences.map((competence) => (
+                          <option key={competence.id} value={competence.id}>
+                            {competence.nom_fr}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-10 w-full self-end"
+                      disabled={!hasActiveResourceFilters}
+                      onClick={() => setResourceFilters(initialResourceFilters)}
+                    >
+                      {tResources('resetFilters')}
+                    </Button>
+                </div>
+              )}
+
               {records.length === 0 ? (
                 <div className="card-surface p-6 text-muted-foreground">
-                  Aucun contenu pour le moment. Ajoutez une entrée pour commencer.
+                    {activeModule === 'ressources' && data.ressources.length > 0
+                      ? tResources('noResults')
+                      : 'Aucun contenu pour le moment. Ajoutez une entrée pour commencer.'}
                 </div>
               ) : (
                 <div className="grid gap-4 xl:grid-cols-2">

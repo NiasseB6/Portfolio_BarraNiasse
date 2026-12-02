@@ -120,10 +120,12 @@ export function AdminRecordForm({
     register,
     setError,
     setValue,
+    watch,
   } = useForm<ContentMutationInput>({
     resolver: zodResolver(contentMutationSchema),
     defaultValues,
   });
+  const formValuesNow = watch('values');
 
   const submit = handleSubmit(async (values) => {
     clearErrors('root');
@@ -154,13 +156,17 @@ export function AdminRecordForm({
     const allowedTypes =
       field.uploadKind === 'image'
         ? ['image/jpeg', 'image/png', 'image/webp']
-        : ['application/pdf'];
+        : field.uploadKind === 'attestation'
+          ? ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+          : ['application/pdf'];
     const maxSize = field.uploadKind === 'image' ? 512000 : 5242880;
     if (!allowedTypes.includes(file.type) || file.size === 0 || file.size > maxSize) {
       setUploadError(
         field.uploadKind === 'image'
           ? 'Choisissez une image JPG, PNG ou WebP de 500 Ko maximum.'
-          : 'Choisissez un document PDF de 5 Mo maximum.',
+          : field.uploadKind === 'attestation'
+            ? 'Choisissez un PDF, JPG, PNG ou WebP de 5 Mo maximum.'
+            : 'Choisissez un document PDF de 5 Mo maximum.',
       );
       return;
     }
@@ -188,7 +194,12 @@ export function AdminRecordForm({
         return;
       }
 
-      const bucket = field.uploadKind === 'image' ? 'images' : 'documents';
+      const bucket =
+        field.uploadKind === 'image'
+          ? 'images'
+          : field.uploadKind === 'attestation'
+            ? 'attestations'
+            : 'documents';
       const extensionByType: Record<string, string> = {
         'image/jpeg': 'jpg',
         'image/png': 'png',
@@ -205,14 +216,19 @@ export function AdminRecordForm({
         return;
       }
 
-      const { data } = supabase.storage.from(bucket).getPublicUrl(path);
       const current = getValues('values')[field.name];
-      const nextValue =
-        field.kind === 'lines'
-          ? [typeof current === 'string' ? current.trim() : '', data.publicUrl]
-              .filter(Boolean)
-              .join('\n')
-          : data.publicUrl;
+      let nextValue: FormValue;
+      if (field.uploadKind === 'attestation') {
+        nextValue = path;
+      } else {
+        const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+        nextValue =
+          field.kind === 'lines'
+            ? [typeof current === 'string' ? current.trim() : '', data.publicUrl]
+                .filter(Boolean)
+                .join('\n')
+            : data.publicUrl;
+      }
       setValue('values', {
         ...getValues('values'),
         [field.name]: nextValue,
@@ -225,11 +241,41 @@ export function AdminRecordForm({
     }
   }
 
+  async function openAttestation(path: string) {
+    const openedWindow = window.open('about:blank', '_blank');
+    if (!openedWindow) {
+      setUploadError('Autorisez les fenêtres contextuelles pour ouvrir l’attestation.');
+      return;
+    }
+    openedWindow.opener = null;
+    setUploadError(null);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data, error } = await supabase.storage
+        .from('attestations')
+        .createSignedUrl(path, 60);
+      if (error || !data?.signedUrl) {
+        openedWindow.close();
+        setUploadError('L’attestation n’a pas pu être ouverte. Vérifiez vos droits puis réessayez.');
+        return;
+      }
+      openedWindow.location.href = data.signedUrl;
+    } catch (error) {
+      openedWindow.close();
+      console.error(
+        'Attestation preview failed.',
+        error instanceof Error ? error.name : typeof error,
+      );
+      setUploadError('L’attestation n’a pas pu être ouverte. Réessayez.');
+    }
+  }
+
   return (
     <form className="space-y-5" onSubmit={submit} noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map((field) => {
           const fieldPath = `values.${field.name}` as `values.${string}`;
+          const fieldValue = formValuesNow[field.name];
           const error = getFieldState(fieldPath).error;
           const sharedProps = {
             id: field.name,
@@ -292,6 +338,7 @@ export function AdminRecordForm({
                     <Input
                       {...sharedProps}
                       type={field.kind}
+                      readOnly={field.readOnly}
                       min={field.kind === 'number' ? field.min : undefined}
                       max={field.kind === 'number' ? field.max : undefined}
                       step={field.kind === 'number' ? 1 : undefined}
@@ -311,14 +358,18 @@ export function AdminRecordForm({
                       <p className="text-xs text-muted-foreground">
                         {field.uploadKind === 'image'
                           ? 'JPG, PNG ou WebP · 500 Ko maximum'
-                          : 'PDF · 5 Mo maximum'}
+                          : field.uploadKind === 'attestation'
+                            ? 'PDF, JPG, PNG ou WebP · 5 Mo maximum'
+                            : 'PDF · 5 Mo maximum'}
                       </p>
                       <Input
                         type="file"
                         accept={
                           field.uploadKind === 'image'
                             ? 'image/jpeg,image/png,image/webp'
-                            : 'application/pdf'
+                            : field.uploadKind === 'attestation'
+                              ? 'application/pdf,image/jpeg,image/png,image/webp'
+                              : 'application/pdf'
                         }
                         aria-label={`Importer : ${field.label}`}
                         disabled={uploadingField === field.name}
@@ -326,6 +377,17 @@ export function AdminRecordForm({
                           uploadFile(field, event.currentTarget.files?.[0])
                         }
                       />
+                      {field.uploadKind === 'attestation' &&
+                        typeof fieldValue === 'string' &&
+                        fieldValue && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => openAttestation(fieldValue)}
+                          >
+                            Voir l’attestation
+                          </Button>
+                        )}
                       {uploadingField === field.name && (
                         <p className="text-sm text-muted-foreground" role="status">
                           Envoi en cours…

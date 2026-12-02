@@ -3,6 +3,7 @@ export type AdminFieldKind =
   | 'email'
   | 'tel'
   | 'url'
+  | 'date'
   | 'textarea'
   | 'lines'
   | 'number'
@@ -19,6 +20,7 @@ export type AdminField = {
   min?: number;
   max?: number;
   defaultValue?: string | number | boolean | null;
-  uploadKind?: 'image' | 'document';
+  uploadKind?: 'image' | 'document' | 'attestation';
+  readOnly?: boolean;
   options?: { value: string; label: string }[];
 };

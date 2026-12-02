@@ -52,6 +52,7 @@ type DeletableTable =
   | 'projets'
   | 'experiences'
   | 'liens_sociaux'
+  | 'certifications'
   | 'messages';
 
 type ModuleConfig = {
@@ -259,6 +260,29 @@ const moduleConfigs: Record<ContentTable, ModuleConfig> = {
       { name: 'maintenance_message_en', label: 'messageEnLabel', kind: 'textarea', maxLength: 300 },
     ],
   },
+  certifications: {
+    title: 'Certifications',
+    singular: 'certification',
+    description: 'Certifications, attestations et visibilité sur le portfolio.',
+    titleField: 'titre_fr',
+    subtitleField: 'organisme',
+    fields: [
+      { name: 'titre_fr', label: 'Titre (français)', kind: 'text', required: true, maxLength: 150 },
+      { name: 'titre_en', label: 'Titre (anglais)', kind: 'text', maxLength: 150 },
+      { name: 'organisme', label: 'Organisme', kind: 'text', required: true, maxLength: 150 },
+      { name: 'date_obtention', label: 'Date d’obtention', kind: 'date', required: true },
+      { name: 'lien_verification', label: 'Lien de vérification (HTTPS)', kind: 'url' },
+      {
+        name: 'attestation_path',
+        label: 'Attestation',
+        kind: 'text',
+        readOnly: true,
+        uploadKind: 'attestation',
+      },
+      { name: 'affichee', label: 'Afficher sur le portfolio', kind: 'checkbox', defaultValue: false },
+      { name: 'ordre', label: 'Ordre', kind: 'number', defaultValue: 0 },
+    ],
+  },
 };
 
 const navigation: {
@@ -275,6 +299,7 @@ const navigation: {
   { id: 'apparence', label: 'Apparence', Icon: Palette },
   { id: 'seo', label: 'SEO', Icon: Search },
   { id: 'parametres', label: 'Maintenance', Icon: Settings },
+  { id: 'certifications', label: 'Certifications', Icon: Check },
   { id: 'messages', label: 'Messages reçus', Icon: Mail },
 ];
 
@@ -324,6 +349,8 @@ function getRecords(
       return data.seo ? [data.seo] : [];
     case 'parametres':
       return data.parametres ? [data.parametres] : [];
+    case 'certifications':
+      return data.certifications;
     case 'messages':
       return data.messages;
   }
@@ -461,7 +488,8 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
     activeModule === 'competences' ||
     activeModule === 'projets' ||
     activeModule === 'experiences' ||
-    activeModule === 'liens_sociaux'
+    activeModule === 'liens_sociaux' ||
+    activeModule === 'certifications'
       ? activeModule
       : undefined;
   const activeNavigationItem = navigation.find(

@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import {
   appearanceSchema,
+  certificationSchema,
   competenceSchema,
   contentMutationSchema,
   experienceSchema,
@@ -289,6 +290,35 @@ export async function saveRecord(
         t('saved'),
       );
     }
+    case 'certifications': {
+      const parsed = certificationSchema.safeParse(values);
+      if (!parsed.success) {
+        return { success: false, message: invalidFieldsMessage };
+      }
+      if (recordId) {
+        const validId = z.string().uuid().safeParse(recordId);
+        if (!validId.success) {
+          return { success: false, message: invalidFieldsMessage };
+        }
+        return runMutation(
+          supabase
+            .from('certifications')
+            .update(parsed.data)
+            .eq('id', validId.data)
+            .select('id')
+            .single(),
+          'Certification mise à jour.',
+        );
+      }
+      return runMutation(
+        supabase
+          .from('certifications')
+          .insert(parsed.data)
+          .select('id')
+          .single(),
+        'Certification créée.',
+      );
+    }
   }
 }
 
@@ -298,6 +328,7 @@ const deletableTableSchema = z.enum([
   'experiences',
   'liens_sociaux',
   'messages',
+  'certifications',
 ]);
 
 export async function deleteRecord(
@@ -366,6 +397,17 @@ export async function deleteRecord(
       return runMutation(
         supabase
           .from('messages')
+          .delete()
+          .eq('id', recordId.data)
+          .select('id')
+          .single(),
+        successMessage,
+        deleteErrorMessage,
+      );
+    case 'certifications':
+      return runMutation(
+        supabase
+          .from('certifications')
           .delete()
           .eq('id', recordId.data)
           .select('id')

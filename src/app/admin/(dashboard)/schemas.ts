@@ -140,6 +140,33 @@ export const maintenanceSchema = z.object({
   maintenance_message_en: optionalText(300),
 });
 
+const optionalAttestationPath = optionalText(512).refine(
+  (value) =>
+    value === null ||
+    /^[^/\\]+\/[^/\\]+\.(pdf|jpe?g|png|webp)$/i.test(value),
+  'Le chemin de l’attestation est invalide.',
+);
+
+export const certificationSchema = z.object({
+  titre_fr: requiredText(150),
+  titre_en: optionalText(150),
+  organisme: requiredText(150),
+  date_obtention: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Saisissez une date au format AAAA-MM-JJ.')
+    .refine((value) => {
+      const date = new Date(`${value}T00:00:00.000Z`);
+      return (
+        !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value
+      );
+    }, 'Saisissez une date valide.'),
+  lien_verification: optionalHttpsUrl,
+  attestation_path: optionalAttestationPath,
+  affichee: z.boolean(),
+  ordre: z.number().int(),
+});
+
 export const brandColorOptions = [
   { value: '#EEF2FA', label: 'Bleu 50' },
   { value: '#D9E1F2', label: 'Bleu 100' },
@@ -189,6 +216,7 @@ export const contentSchemas = {
   apparence: appearanceSchema,
   seo: seoSchema,
   parametres: maintenanceSchema,
+  certifications: certificationSchema,
 };
 
 export type ContentTable = keyof typeof contentSchemas;
@@ -212,6 +240,7 @@ export const contentMutationSchema = z
       'apparence',
       'seo',
       'parametres',
+      'certifications',
     ]),
     values: z.record(z.string(), formValueSchema),
   })

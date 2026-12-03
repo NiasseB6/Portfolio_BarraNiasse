@@ -19,6 +19,8 @@ export default function LanguageSwitch() {
     <button
       type="button"
       onClick={switchLanguage}
+      data-analytics-event="click"
+      data-analytics-target="language:toggle"
       aria-label={t('switchLabel')}
       title={t('switchTitle')}
       className="inline-flex h-9 items-center justify-center rounded-full border border-edge bg-surface/80 px-3 text-sm text-foreground"

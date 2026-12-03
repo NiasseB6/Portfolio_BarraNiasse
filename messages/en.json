@@ -70,6 +70,7 @@
   },
   "footer": {
     "copyright": "© {year} {name} — All rights reserved.",
+    "privacyAnalytics": "Aggregated audience measurement, with no individual tracking.",
     "backToTop": "Back to top"
   },
   "theme": {

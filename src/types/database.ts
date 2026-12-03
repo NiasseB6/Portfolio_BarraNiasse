@@ -146,6 +146,28 @@ type CertificationRow = {
   created_at: string;
 };
 
+export type SiteAnalyticsEventType =
+  | 'page_view'
+  | 'section_view'
+  | 'click'
+  | 'download'
+  | 'message_sent';
+
+type SiteAnalyticsEventRow = {
+  id: string;
+  event_type: SiteAnalyticsEventType;
+  target: string;
+  locale: 'fr' | 'en' | 'unknown';
+  created_at: string;
+};
+
+type AdminAnalyticsRow = {
+  event_type: SiteAnalyticsEventType;
+  target: string;
+  event_day: string;
+  total: number;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -173,9 +195,17 @@ export type Database = {
       messages: Table<MessageRow, 'nom' | 'email' | 'message'>;
       apparence: Table<ApparenceRow>;
       seo: Table<SeoRow, 'titre_site' | 'description_site'>;
+      site_analytics_events: Table<
+        SiteAnalyticsEventRow,
+        'event_type' | 'target' | 'locale'
+      >;
     };
     Views: { [_ in never]: never };
     Functions: {
+      get_admin_site_analytics: {
+        Args: { p_since: string | null };
+        Returns: AdminAnalyticsRow[];
+      };
       is_admin: {
         Args: Record<PropertyKey, never>;
         Returns: boolean;

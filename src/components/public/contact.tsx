@@ -28,12 +28,14 @@ export default async function Contact({
     label: string;
     value: string;
     href?: string;
+    analyticsTarget: string;
   }[] = [
     {
       icon: Mail,
       label: t('emailLabel'),
       value: profil.email,
       href: `mailto:${profil.email}`,
+      analyticsTarget: 'contact:email',
     },
     ...(profil.whatsapp
       ? [
@@ -42,6 +44,7 @@ export default async function Contact({
             label: t('whatsappLabel'),
             value: profil.whatsapp,
             href: `https://wa.me/${profil.whatsapp.replace(/\D/g, '')}`,
+            analyticsTarget: 'contact:whatsapp',
           },
         ]
       : []),
@@ -51,6 +54,7 @@ export default async function Contact({
             icon: MapPin,
             label: t('locationLabel'),
             value: profil.localisation,
+            analyticsTarget: 'contact:location',
           },
         ]
       : []),
@@ -63,6 +67,7 @@ export default async function Contact({
       label: link.reseau,
       value: link.url,
       href: link.url,
+      analyticsTarget: 'contact:social',
     })),
   ];
 
@@ -105,6 +110,8 @@ export default async function Contact({
                     {item.href ? (
                       <a
                         href={item.href}
+                        data-analytics-event="click"
+                        data-analytics-target={item.analyticsTarget}
                         target={item.href.startsWith('http') ? '_blank' : undefined}
                         rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                         className="card-surface flex items-center gap-4 p-4 transition-colors hover:border-brand-400/50"

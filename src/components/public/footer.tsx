@@ -17,14 +17,21 @@ export default async function Footer({
           {initials}
           <span className="text-ember-500">.</span>
         </p>
-        <p className="text-sm text-muted-foreground">
-          {t('copyright', {
-            year: new Date().getFullYear(),
-            name: nom,
-          })}
-        </p>
+        <div className="text-center">
+          <p className="text-sm text-muted-foreground">
+            {t('copyright', {
+              year: new Date().getFullYear(),
+              name: nom,
+            })}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {t('privacyAnalytics')}
+          </p>
+        </div>
         <Link
           href="#accueil"
+          data-analytics-event="click"
+          data-analytics-target="navigation:accueil"
           className="link-underline text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           {t('backToTop')}

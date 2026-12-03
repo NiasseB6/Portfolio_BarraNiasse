@@ -91,7 +91,12 @@ export default function Hero({ profil }: { profil: ProfilContent }) {
               size="lg"
               className="bg-ember-500 text-[#0B0D12] hover:bg-ember-400"
             >
-              <a href="#realisations" className="gap-2">
+              <a
+                href="#realisations"
+                data-analytics-event="click"
+                data-analytics-target="cta:projects"
+                className="gap-2"
+              >
                 {t('viewProjects')}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </a>
@@ -102,7 +107,12 @@ export default function Hero({ profil }: { profil: ProfilContent }) {
               variant="outline"
               className="border-edge bg-transparent text-foreground hover:bg-surface hover:text-foreground"
             >
-              <a href="#contact" className="gap-2">
+              <a
+                href="#contact"
+                data-analytics-event="click"
+                data-analytics-target="cta:contact"
+                className="gap-2"
+              >
                 <Mail className="h-4 w-4" aria-hidden />
                 {t('contactMe')}
               </a>

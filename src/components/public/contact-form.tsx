@@ -184,6 +184,8 @@ export default function ContactForm() {
         <Button
           type="submit"
           size="lg"
+          data-analytics-event="click"
+          data-analytics-target="contact:submit"
           disabled={status === 'sending'}
           className="bg-ember-500 text-[#0B0D12] hover:bg-ember-400 disabled:opacity-60"
         >

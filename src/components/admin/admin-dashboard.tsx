@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
+  BarChart3,
   BriefcaseBusiness,
   BookOpen,
   Check,
@@ -45,10 +46,11 @@ import {
   type ContentTable,
 } from '@/app/admin/(dashboard)/schemas';
 import { logoutAction } from '@/app/admin/actions';
+import { AnalyticsPanel } from './analytics-panel';
 import { AdminRecordForm } from './admin-record-form';
 import type { AdminField } from './field-types';
 
-type ModuleId = 'overview' | ContentTable | 'messages';
+type ModuleId = 'overview' | 'statistics' | ContentTable | 'messages';
 type DeletableTable =
   | 'competences'
   | 'projets'
@@ -266,14 +268,15 @@ const moduleConfigs: Record<ContentTable, ModuleConfig> = {
   seo: {
     title: 'SEO',
     singular: 'paramètres SEO',
-    description: 'Titre, description et image de partage du site.',
+    description:
+      'Titre, description et image de partage du site. Les données structurées des sections reprennent les contenus des modules Profil, Compétences, Projets, Expériences, Certifications et Liens sociaux.',
     titleField: 'titre_site',
     subtitleField: 'description_site',
     singleton: true,
     fields: [
-      { name: 'titre_site', label: 'Titre du site', kind: 'text', required: true, maxLength: 70 },
-      { name: 'description_site', label: 'Description du site', kind: 'textarea', required: true, maxLength: 200 },
-      { name: 'image_partage_url', label: 'Image de partage', kind: 'url', uploadKind: 'image' },
+      { name: 'titre_site', label: 'Titre SEO du site', kind: 'text', required: true, maxLength: 70 },
+      { name: 'description_site', label: 'Description SEO du site', kind: 'textarea', required: true, maxLength: 200 },
+      { name: 'image_partage_url', label: 'Image de partage (Open Graph)', kind: 'url', uploadKind: 'image' },
     ],
   },
   parametres: {
@@ -359,6 +362,7 @@ const navigation: {
   Icon: typeof LayoutDashboard;
 }[] = [
   { id: 'overview', label: 'Vue d’ensemble', Icon: LayoutDashboard },
+  { id: 'statistics', label: 'Statistiques', Icon: BarChart3 },
   { id: 'profil', label: 'Profil', Icon: UserRound },
   { id: 'competences', label: 'Compétences', Icon: Wrench },
   { id: 'projets', label: 'Projets', Icon: FolderKanban },
@@ -451,7 +455,9 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
   } | null>(null);
 
   const selectedConfigBase =
-    activeModule !== 'overview' && activeModule !== 'messages'
+    activeModule !== 'overview' &&
+    activeModule !== 'statistics' &&
+    activeModule !== 'messages'
       ? moduleConfigs[activeModule]
       : null;
   const maintenanceFieldLabels: Record<string, string> = {
@@ -524,7 +530,7 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
   );
   const hasActiveResourceFilters = Object.values(resourceFilters).some(Boolean);
   const records =
-    activeModule === 'overview'
+    activeModule === 'overview' || activeModule === 'statistics'
       ? []
       : activeModule === 'ressources'
         ? filteredResources
@@ -602,7 +608,9 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
   }
 
   const contentModule =
-    activeModule === 'overview' || activeModule === 'messages'
+    activeModule === 'overview' ||
+    activeModule === 'statistics' ||
+    activeModule === 'messages'
       ? null
       : activeModule;
   const editorRecordId =
@@ -651,12 +659,16 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
           <h1 className="mt-2 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
             {activeModule === 'overview'
               ? 'Tableau de bord'
-              : activeModule === 'messages'
-                ? 'Messages reçus'
-                : moduleConfigs[activeModule].title}
+              : activeModule === 'statistics'
+                ? 'Statistiques'
+                : activeModule === 'messages'
+                  ? 'Messages reçus'
+                  : moduleConfigs[activeModule].title}
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Gérez les contenus de votre portfolio depuis un seul espace.
+            {activeModule === 'statistics'
+              ? 'Consultez les visites, interactions et messages du portfolio.'
+              : 'Gérez les contenus de votre portfolio depuis un seul espace.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -763,21 +775,28 @@ export function AdminDashboard({ data }: AdminDashboardProps) {
                   Sélectionnez un module pour consulter et gérer ses entrées. Les nouveaux projets restent masqués tant que vous ne les publiez pas.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  {navigation.slice(1).map(({ id, label, Icon }) => (
-                    <Button
-                      key={id}
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setActiveModule(id)}
-                    >
-                      <Icon className="mr-2 h-4 w-4" aria-hidden />
-                      {getNavigationLabel(id, label)}
-                    </Button>
-                  ))}
+                  {navigation
+                    .filter(({ id }) => id !== 'overview' && id !== 'statistics')
+                    .map(({ id, label, Icon }) => (
+                      <Button
+                        key={id}
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setActiveModule(id)}
+                      >
+                        <Icon className="mr-2 h-4 w-4" aria-hidden />
+                        {getNavigationLabel(id, label)}
+                      </Button>
+                    ))}
                 </div>
               </div>
             </div>
+          ) : activeModule === 'statistics' ? (
+            <AnalyticsPanel
+              rows={data.analytics}
+              errorMessage={data.analyticsError}
+            />
           ) : activeModule === 'messages' ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-3">

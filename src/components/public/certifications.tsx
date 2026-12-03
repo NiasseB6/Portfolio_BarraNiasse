@@ -57,6 +57,8 @@ export default async function Certifications({
                 {certification.lien_verification && (
                   <a
                     href={certification.lien_verification}
+                    data-analytics-event="click"
+                    data-analytics-target="certification:verify"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex items-center gap-2 text-sm text-ember-700 underline-offset-4 hover:underline dark:text-ember-400"

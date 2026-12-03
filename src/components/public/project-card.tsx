@@ -33,6 +33,8 @@ const ProjectCard = forwardRef<
         default: { type: 'spring', stiffness: 340, damping: 26 },
       }}
       onClick={() => onOpen(project)}
+      data-analytics-event="click"
+      data-analytics-target={`project:open:${project.slug}`}
       className="card-surface card-hover group flex h-full flex-col overflow-hidden text-left transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-night"
       aria-label={t('openProject', { title: project.title })}
     >

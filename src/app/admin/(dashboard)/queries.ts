@@ -17,6 +17,8 @@ export type AdminDashboardData = {
   certifications: Tables['certifications']['Row'][];
   ressources: Tables['ressources']['Row'][];
   messages: Tables['messages']['Row'][];
+  analytics: Database['public']['Functions']['get_admin_site_analytics']['Returns'];
+  analyticsError: string | null;
 };
 
 export async function getAdminDashboardData(): Promise<AdminDashboardData> {
@@ -35,6 +37,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       certificationsResult,
       ressourcesResult,
       messagesResult,
+      analyticsResult,
     ] = await Promise.all([
       supabase.from('profil').select('*').eq('id', 1).maybeSingle(),
       supabase.from('competences').select('*').order('ordre'),
@@ -47,7 +50,20 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       supabase.from('certifications').select('*').order('ordre'),
       supabase.from('ressources').select('*').order('created_at', { ascending: false }),
       supabase.from('messages').select('*').order('created_at', { ascending: false }),
+      supabase.rpc('get_admin_site_analytics', { p_since: null }),
     ]);
+
+    let analytics = analyticsResult.data ?? [];
+    let analyticsError: string | null = null;
+    if (analyticsResult.error) {
+      console.error('Admin analytics query failed.', analyticsResult.error.code);
+      analytics = [];
+      analyticsError =
+        analyticsResult.error.code === 'PGRST202' ||
+        analyticsResult.error.code === '42P01'
+          ? 'Appliquez la migration supabase/migrations/005_site_analytics.sql dans Supabase, puis actualisez cette page.'
+          : 'Les statistiques ne peuvent pas être chargées. Vérifiez la migration et les droits Supabase.';
+    }
 
     if (
       profilResult.error ||
@@ -62,6 +78,19 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       ressourcesResult.error ||
       messagesResult.error
     ) {
+      console.error('Admin dashboard content query failed.', {
+        profil: profilResult.error?.code,
+        competences: competencesResult.error?.code,
+        projets: projetsResult.error?.code,
+        experiences: experiencesResult.error?.code,
+        liensSociaux: liensResult.error?.code,
+        apparence: apparenceResult.error?.code,
+        seo: seoResult.error?.code,
+        parametres: parametresResult.error?.code,
+        certifications: certificationsResult.error?.code,
+        ressources: ressourcesResult.error?.code,
+        messages: messagesResult.error?.code,
+      });
       throw new Error('Échec du chargement des contenus.');
     }
 
@@ -77,6 +106,8 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       certifications: certificationsResult.data,
       ressources: ressourcesResult.data,
       messages: messagesResult.data,
+      analytics,
+      analyticsError,
     };
   } catch {
     throw new Error(

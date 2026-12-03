@@ -70,6 +70,8 @@ export function ThemeSwitch() {
       role="switch"
       aria-checked={!isDark}
       aria-label={isDark ? t('enableLightMode') : t('enableDarkMode')}
+      data-analytics-event="click"
+      data-analytics-target="theme:toggle"
       onClick={toggle}
       className="relative inline-flex h-9 w-[4.25rem] items-center rounded-full border border-edge bg-surface/80 px-1 transition-colors duration-300"
     >

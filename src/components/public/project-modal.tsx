@@ -202,6 +202,8 @@ export default function ProjectModal({
                 {project.projectUrl && (
                   <a
                     href={project.projectUrl}
+                    data-analytics-event="click"
+                    data-analytics-target="project:visit"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-700 transition hover:text-ember-700 dark:text-ember-400 dark:hover:text-ember-300"
@@ -213,6 +215,8 @@ export default function ProjectModal({
                 {project.codeUrl && (
                   <a
                     href={project.codeUrl}
+                    data-analytics-event="click"
+                    data-analytics-target="project:source"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember-700 transition hover:text-ember-700 dark:text-ember-400 dark:hover:text-ember-300"

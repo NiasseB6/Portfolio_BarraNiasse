@@ -126,6 +126,8 @@ export default function Header({
       <div className="container-x flex h-16 items-center gap-5 sm:h-[4.5rem] xl:gap-6">
         <Link
           href="#accueil"
+          data-analytics-event="click"
+          data-analytics-target="navigation:accueil"
           className="shrink-0 font-heading text-lg font-semibold tracking-tight"
           aria-label={tHeader('backToTopLabel')}
         >
@@ -141,6 +143,8 @@ export default function Header({
             <a
               key={item.id}
               href={`#${item.id}`}
+              data-analytics-event="click"
+              data-analytics-target={`navigation:${item.id}`}
               onClick={() => lockNav(item.id)}
               aria-current={active === item.id ? 'true' : undefined}
               className={`group relative whitespace-nowrap rounded-full px-2.5 py-2 text-sm transition-colors duration-300 ease-out ${
@@ -177,6 +181,8 @@ export default function Header({
             <a
               href={cvUrl ?? '/cv-barra-niasse.pdf'}
               download
+              data-analytics-event="download"
+              data-analytics-target="download:cv"
               aria-label={tHeader('downloadCvLabel')}
               className="gap-2"
             >
@@ -188,6 +194,8 @@ export default function Header({
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
+            data-analytics-event="click"
+            data-analytics-target="menu:toggle"
             aria-expanded={open}
             aria-label={
               open ? tHeader('closeMenuLabel') : tHeader('openMenuLabel')
@@ -216,6 +224,8 @@ export default function Header({
                 <motion.a
                   key={item.id}
                   href={`#${item.id}`}
+                  data-analytics-event="click"
+                  data-analytics-target={`navigation:${item.id}`}
                   onClick={(event) => {
                     event.preventDefault();
                     lockNav(item.id);
@@ -237,6 +247,8 @@ export default function Header({
               <a
                 href={cvUrl ?? '/cv-barra-niasse.pdf'}
                 download
+                data-analytics-event="download"
+                data-analytics-target="download:cv"
                 aria-label={tHeader('downloadCvLabel')}
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center gap-2 rounded-xl border border-edge px-4 py-3 text-base text-foreground"

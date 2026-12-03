@@ -79,6 +79,8 @@ export default function Projects({ projects }: { projects: Project[] }) {
                   key={category}
                   type="button"
                   onClick={() => setFilter(category)}
+                  data-analytics-event="click"
+                  data-analytics-target="project:filter"
                   aria-pressed={isActive}
                   className={`relative rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
                     isActive

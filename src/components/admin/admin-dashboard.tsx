@@ -38,14 +38,14 @@ import {
   deleteRecord,
   updateMessageRead,
   type AdminActionResult,
-} from '@/app/admin/(dashboard)/actions';
-import type { AdminDashboardData } from '@/app/admin/(dashboard)/queries';
+} from '@/app/mon-espace/(dashboard)/actions';
+import type { AdminDashboardData } from '@/app/mon-espace/(dashboard)/queries';
 import {
   accentColorOptions,
   brandColorOptions,
   type ContentTable,
-} from '@/app/admin/(dashboard)/schemas';
-import { logoutAction } from '@/app/admin/actions';
+} from '@/app/mon-espace/(dashboard)/schemas';
+import { logoutAction } from '@/app/mon-espace/actions';
 import { AnalyticsPanel } from './analytics-panel';
 import { AdminRecordForm } from './admin-record-form';
 import type { AdminField } from './field-types';

@@ -11,12 +11,12 @@ import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import {
   saveRecord,
   type AdminActionResult,
-} from '@/app/admin/(dashboard)/actions';
+} from '@/app/mon-espace/(dashboard)/actions';
 import {
   contentMutationSchema,
   type ContentMutationInput,
   type ContentTable,
-} from '@/app/admin/(dashboard)/schemas';
+} from '@/app/mon-espace/(dashboard)/schemas';
 import type { AdminField } from './field-types';
 
 type FormValue = string | number | boolean | null | string[];

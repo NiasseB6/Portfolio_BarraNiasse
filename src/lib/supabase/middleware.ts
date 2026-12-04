@@ -40,7 +40,7 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const isLoginPage = request.nextUrl.pathname === '/admin/login';
+  const isLoginPage = request.nextUrl.pathname === '/mon-espace/login';
   const redirectWithCookies = (pathname: string) => {
     const redirectResponse = NextResponse.redirect(
       new URL(pathname, request.url),
@@ -54,14 +54,14 @@ export async function updateSession(request: NextRequest) {
   if (!user) {
     return isLoginPage
       ? response
-      : redirectWithCookies('/admin/login');
+      : redirectWithCookies('/mon-espace/login');
   }
 
   const { data: isAdmin, error } = await supabase.rpc('is_admin');
 
   if (!error && isAdmin) {
     return isLoginPage
-      ? redirectWithCookies('/admin')
+      ? redirectWithCookies('/mon-espace')
       : response;
   }
 
@@ -69,5 +69,5 @@ export async function updateSession(request: NextRequest) {
 
   return isLoginPage
     ? response
-    : redirectWithCookies('/admin/login');
+    : redirectWithCookies('/mon-espace/login');
 }

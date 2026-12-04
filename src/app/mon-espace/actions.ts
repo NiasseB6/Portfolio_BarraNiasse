@@ -35,5 +35,5 @@ export async function logoutAction() {
     }
   }
 
-  redirect('/admin/login');
+  redirect('/mon-espace/login');
 }

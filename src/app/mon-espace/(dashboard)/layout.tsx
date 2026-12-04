@@ -19,13 +19,13 @@ export default async function AdminDashboardLayout({
   } = await supabase.auth.getUser();
 
   if (userError || !user) {
-    redirect('/admin/login');
+    redirect('/mon-espace/login');
   }
 
   const { data: isAdmin, error: adminError } = await supabase.rpc('is_admin');
 
   if (adminError || !isAdmin) {
-    redirect('/admin/login');
+    redirect('/mon-espace/login');
   }
 
   return children;

@@ -33,7 +33,7 @@ export function LoginForm() {
         return;
       }
 
-      router.replace('/admin');
+      router.replace('/mon-espace');
     } catch (error) {
       console.error('Admin login server action could not be completed.', error);
       setError('root', {

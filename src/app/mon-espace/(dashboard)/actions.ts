@@ -75,7 +75,7 @@ async function requireAdmin(): Promise<AdminAccessResult> {
     error: userError,
   } = userResult;
   if (userError || !user) {
-    redirect('/admin/login');
+    redirect('/mon-espace/login');
   }
 
   let adminResult: Awaited<ReturnType<typeof supabase.rpc<'is_admin'>>>;
@@ -90,7 +90,7 @@ async function requireAdmin(): Promise<AdminAccessResult> {
 
   const { data: isAdmin, error: adminError } = adminResult;
   if (adminError || !isAdmin) {
-    redirect('/admin/login');
+    redirect('/mon-espace/login');
   }
 
   return { supabase };
@@ -114,7 +114,7 @@ async function runMutation(
       };
     }
 
-    revalidatePath('/admin');
+    revalidatePath('/mon-espace');
     revalidatePath('/');
     return { success: true, message: successMessage };
   } catch (error) {
